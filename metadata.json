@@ -1,0 +1,6 @@
+{
+  "name": "چله‌نشین",
+  "description": "مدیریت هوشمند عادت‌سازی و برنامه‌ریزی چله‌ها با آموزش گام‌به‌گام",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">چله‌نشین</string>
+    <string name="app_subtitle">مدیریت هوشمند عادت‌سازی و چله‌ها</string>
+
+    <!-- Step-by-Step Onboarding Tutorial -->
+    <string name="tutorial_skip">رد کردن آموزش</string>
+    <string name="tutorial_next">مرحله بعد</string>
+    <string name="tutorial_prev">قبلی</string>
+    <string name="tutorial_start_app">شروع چله‌نشین</string>
+    <string name="tutorial_step_counter">مرحله %1$d از %2$d</string>
+
+    <string name="tutorial_step1_title">به چله‌نشین خوش آمدید</string>
+    <string name="tutorial_step1_badge">گام اول • آشنایی</string>
+    <string name="tutorial_step1_body">چله‌نشین همراه هوشمند شما برای ساخت عادت‌های ماندگار در دوره‌های ۴۰ روزه است. در صفحه «خانه» هر روز با یک آیه قرآن به همراه ترجمه و تفسیر نور همراه می‌شوید و می‌توانید ظاهر و امنیت برنامه را شخصی‌سازی کنید.</string>
+
+    <string name="tutorial_step2_title">ساخت عادت و تعریف لقمه‌ها</string>
+    <string name="tutorial_step2_badge">گام دوم • تب عادت‌ها</string>
+    <string name="tutorial_step2_body">در تب «عادت‌ها»، عادت جدید و تاریخ شروع شمسی آن را ثبت کنید. سپس روی نام عادت بزنید تا ۳ لقمه تعریف کنید: لقمه کوچک (حداقل روزانه)، ویژه (روزهای شلوغ) و اضطراری (کمترین حد ممکن). لقمه عالی (ستاره) نیز برای روزهای فراتر از انتظار است.</string>
+
+    <string name="tutorial_step3_title">ثبت روزانه و جدول ۴۰ روزه</string>
+    <string name="tutorial_step3_badge">گام سوم • تب ثبت روزانه</string>
+    <string name="tutorial_step3_body">هر روز در تب «ثبت روزانه» مشخص کنید برای هر عادت کدام لقمه را انجام داده‌اید. با لمس نام هر عادت می‌توانید جدول رنگی ۴۰ روزه آن را ببینید و با نگه داشتن کارت‌ها ترتیبشان را جابه‌جا کنید.</string>
+
+    <string name="tutorial_step4_title">کارهای زمان‌دار و چک‌لیست‌ها</string>
+    <string name="tutorial_step4_badge">گام چهارم • تب کارها</string>
+    <string name="tutorial_step4_body">در تب «کارها» می‌توانید هم کارهای آزاد و هم کارهای دارای تاریخ شمسی و تکرار (روزانه، هفتگی، ماهانه) ثبت کنید. برای هر کار زیردسته (چک‌لیست) بسازید و با فلش‌ها اولویتشان را تغییر دهید.</string>
+
+    <string name="tutorial_step5_title">گزارش هوشمند، رمز و بکاپ</string>
+    <string name="tutorial_step5_badge">گام پنجم • تب گزارش و امنیت</string>
+    <string name="tutorial_step5_body">در تب «گزارش» داشبورد پیشرفت، نمودار درصد لقمه‌ها، مربی تحلیل‌گر هوشمند و دکمه کپی گزارش کتبی در اختیار شماست. همچنین در «خانه» می‌توانید رمز ۴ رقمی بگذارید، تم شب را فعال کنید و از اطلاعاتتان بکاپ متنی بگیرید.</string>
+
+    <!-- Misc -->
+    <string name="clipboard_copied">متن در حافظه کپی شد</string>
+    <string name="loading_app">در حال آماده‌سازی چله‌نشین…</string>
+</resources>

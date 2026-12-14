@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f9fafb">
+    <title>چله‌نشین | مدیریت هوشمند عادت‌سازی</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --app-font-size: 14px; 
+            
+            --bg-app: #f9fafb;
+            --bg-card: #ffffff;
+            --bg-input: #f3f4f6;
+            
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --text-teal: #0d9488;
+            --text-teal-bold: #0f766e;
+            
+            --border-main: transparent;
+            --border-light: transparent;
+            
+            --header-bg: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --nav-border: rgba(255, 255, 255, 0.5);
+            
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.03);
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --shadow-drag: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-nav: 0 20px 40px rgba(0,0,0,0.08);
+            
+            --bg-perfect: #eab308; --text-perfect: #ffffff;
+            --bg-small: #10b981; --text-small: #ffffff; 
+            --bg-special: #f97316; --text-special: #ffffff; 
+            --bg-emergency: #ef4444; --text-emergency: #ffffff; 
+            
+            --bg-perfect-off: #f3f4f6; --text-perfect-off: #9ca3af;
+            --bg-small-off: #f3f4f6; --text-small-off: #9ca3af;
+            --bg-special-off: #f3f4f6; --text-special-off: #9ca3af;
+            --bg-emergency-off: #f3f4f6; --text-emergency-off: #9ca3af;
+
+            --input-pf-bg: rgba(234, 179, 8, 0.05); --input-pf-border: rgba(234, 179, 8, 0.3); --input-pf-text: #ca8a04;
+            --input-sm-bg: rgba(16, 185, 129, 0.05); --input-sm-border: rgba(16, 185, 129, 0.3); --input-sm-text: #047857;
+            --input-sp-bg: rgba(249, 115, 22, 0.05); --input-sp-border: rgba(249, 115, 22, 0.3); --input-sp-text: #c2410c;
+            --input-em-bg: rgba(239, 68, 68, 0.05); --input-em-border: rgba(239, 68, 68, 0.3); --input-em-text: #b91c1c;
+        }
+
+        body.dark-mode {
+            --bg-app: #000000;
+            --bg-card: #121212;
+            --bg-input: #1c1c1e;
+            
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --text-teal: #2dd4bf;
+            --text-teal-bold: #5eead4;
+            
+            --header-bg: #121212;
+            
+            --nav-bg: rgba(28, 28, 30, 0.85);
+            --nav-border: rgba(255, 255, 255, 0.05);
+            
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.5);
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.6);
+            --shadow-drag: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+            --shadow-nav: 0 -10px 40px rgba(0,0,0,0.8);
+
+            --bg-perfect: #ca8a04; --text-perfect: #ffffff;
+            --bg-small: #059669; --text-small: #ffffff; 
+            --bg-special: #ea580c; --text-special: #ffffff; 
+            --bg-emergency: #dc2626; --text-emergency: #ffffff; 
+
+            --bg-perfect-off: #1c1c1e; --text-perfect-off: #6b7280;
+            --bg-small-off: #1c1c1e; --text-small-off: #6b7280;
+            --bg-special-off: #1c1c1e; --text-special-off: #6b7280;
+            --bg-emergency-off: #1c1c1e; --text-emergency-off: #6b7280;
+
+            --input-pf-bg: rgba(234, 179, 8, 0.1); --input-pf-border: rgba(234, 179, 8, 0.4); --input-pf-text: #facc15;
+            --input-sm-bg: rgba(16, 185, 129, 0.1); --input-sm-border: rgba(16, 185, 129, 0.4); --input-sm-text: #34d399;
+            --input-sp-bg: rgba(249, 115, 22, 0.1); --input-sp-border: rgba(249, 115, 22, 0.4); --input-sp-text: #fb923c;
+            --input-em-bg: rgba(239, 68, 68, 0.1); --input-em-border: rgba(239, 68, 68, 0.4); --input-em-text: #f87171;
+        }
+
+        html { font-size: var(--app-font-size); transition: font-size 0.3s ease; scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Vazirmatn', Tahoma, sans-serif; 
+            background-color: var(--bg-app); color: var(--text-main); margin: 0; padding: 0; user-select: none; 
+            -webkit-tap-highlight-color: transparent; overflow: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        svg { max-width: 100%; height: auto; fill: currentColor; }
+        .hidden { display: none !important; }
+
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        
+        .app-container { 
+            max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; 
+            background: var(--bg-app); 
+            display: flex; flex-direction: column; position: relative; overflow: hidden; 
+            transition: background-color 0.4s ease; 
+        }
+        
+        .eslimi-header { 
+            flex-shrink: 0; background: var(--header-bg); 
+            border-bottom-left-radius: 36px; border-bottom-right-radius: 36px; 
+            position: relative; overflow: hidden; z-index: 50; 
+            padding-top: max(1.2rem, env(safe-area-inset-top)); padding-bottom: 1.25rem; 
+            text-align: center; color: white; transition: background 0.4s ease;
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.15);
+        }
+        body.dark-mode .eslimi-header { color: var(--text-teal-bold); border-bottom: 1px solid #1f2937; box-shadow: none; }
+        
+        .eslimi-header::before { 
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background-image: radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .bottom-nav { 
+            position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+            background: var(--nav-bg); 
+            border-radius: 36px; 
+            box-shadow: var(--shadow-nav); 
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 0.5rem 0; z-index: 100; 
+            border: 1px solid var(--nav-border); 
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+        }
+        .nav-item { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-muted); text-decoration: none; font-size: 0.7rem; 
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; 
+            padding: 0.6rem 1rem; border-radius: 24px; position: relative;
+        }
+        .nav-item svg { width: 24px; height: 24px; margin-bottom: 4px; transition: all 0.4s ease; fill: currentColor; }
+        .nav-item.active { color: var(--text-teal); font-weight: 900; background: rgba(13, 148, 136, 0.08); transform: translateY(-4px); }
+        .nav-item.active svg { transform: scale(1.15); }
+
+        .tab-content { 
+            display: none; padding: 1.5rem; flex-grow: 1; 
+            overflow-y: auto; overflow-x: hidden; padding-bottom: 7rem; 
+        }
+        .tab-content.active { display: block; animation: fadeScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeScale { 0% { opacity: 0; transform: translateY(15px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+
+        .mahdi-typography {
+            font-size: 2.5rem; font-weight: 900; text-align: center; line-height: 1.5;
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 8px 16px rgba(217, 119, 6, 0.3));
+            position: relative; z-index: 10; letter-spacing: -1px; margin-bottom: 1rem;
+        }
+
+        .card {
+            background: var(--bg-card); border-radius: 28px;
+            box-shadow: var(--shadow-card);
+            padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative; overflow: hidden; border: none;
+        }
+
+        .draggable-card {
+            user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+            touch-action: pan-y; cursor: grab;
+        }
+        .draggable-card:active { cursor: grabbing; }
+        .draggable-card.is-dragging {
+            opacity: 0.6 !important; transform: scale(0.98) !important;
+            box-shadow: var(--shadow-drag) !important; z-index: 9999;
+        }
+        #drag-ghost {
+            position: fixed; pointer-events: none; z-index: 9999; opacity: 0.9;
+            transform: scale(1.02); box-shadow: var(--shadow-drag); transition: none !important;
+            border-radius: 28px; background: var(--bg-card);
+        }
+
+        .verse-box { 
+            background: rgba(255, 255, 255, 0.65); 
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); 
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 36px; padding: 2rem 1.5rem; 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.02); 
+            position: relative; text-align: center; margin-bottom: 1.75rem; overflow: hidden; z-index: 10;
+        }
+        body.dark-mode .verse-box { 
+            background: rgba(30, 30, 30, 0.65); border: 1.5px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); 
+        }
+
+        .bite-selector { display: flex; gap: 0.4rem; margin-top: 0.75rem; }
+        .bite-option { flex: 1; position: relative; }
+        .bite-option input { display: none; }
+        .bite-label { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            padding: 0.7rem 0.2rem; border-radius: 20px; 
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            font-size: 0.75rem; text-align: center; font-weight: 700; 
+            background: var(--bg-input); color: var(--text-muted); 
+            height: 100%; box-sizing: border-box;
+        }
+        
+        .bite-option.perfect input:checked + .bite-label { background: var(--bg-perfect); color: var(--text-perfect); box-shadow: 0 8px 20px rgba(234, 179, 8, 0.3); }
+        .bite-option.small input:checked + .bite-label { background: var(--bg-small); color: var(--text-small); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); }
+        .bite-option.special input:checked + .bite-label { background: var(--bg-special); color: var(--text-special); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3); }
+        .bite-option.emergency input:checked + .bite-label { background: var(--bg-emergency); color: var(--text-emergency); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3); }
+
+        .msg-box-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.4s; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); }
+        .msg-box-overlay.show { opacity: 1; pointer-events: auto; }
+        .msg-box { background: var(--bg-card); color: var(--text-main); padding: 2.5rem 2rem; border-radius: 36px; width: 85%; max-width: 360px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.2); transform: scale(0.9) translateY(20px); transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); max-height: 90vh; overflow-y: auto; }
+        .msg-box-overlay.show .msg-box { transform: scale(1) translateY(0); }
+
+        #welcome-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-app); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; transition: opacity 0.6s ease; overflow-y: auto; }
+        
+        input, select, textarea, button { font-family: inherit; font-size: 1rem; color: inherit; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); border: none; }
+        input, select, textarea { background: var(--bg-input); color: var(--text-main); border-radius: 24px; padding: 1.25rem 1.5rem; font-weight: 500; }
+        input:focus, textarea:focus, select:focus { outline: none; box-shadow: 0 0 0 4px rgba(13,148,136,0.15); background: var(--bg-card); transform: translateY(-2px); }
+        
+        .btn-primary { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: white; border-radius: 28px; padding: 1.25rem 1.5rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 30px rgba(13, 148, 136, 0.25); display: flex; align-items: center; justify-content: center; width: 100%; }
+        .btn-primary:active { transform: scale(0.95); box-shadow: 0 6px 15px rgba(13, 148, 136, 0.2); }
+        
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(15, 118, 110, 0); } 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); } }
+        .btn-pulse { animation: pulse 2.5s infinite; }
+
+        details > summary { list-style: none; -webkit-tap-highlight-color: transparent; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary svg.details-arrow { transform: rotate(-90deg); color: var(--text-teal); }
+        details[open] .settings-content { animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .jalali-picker-container { display: flex; gap: 0.5rem; }
+        .jalali-picker-container select { flex: 1; text-align: center; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; padding: 1.25rem;}
+        
+        .grid-cols-10 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+        .aspect-square { aspect-ratio: 1 / 1; border-radius: 10px; }
+
+        .divider { height: 1px; background: var(--bg-input); margin: 1.25rem 0; width: 100%; border-radius: 2px; }
+        body.dark-mode .divider { background: #2c2c2e; }
+
+        /* استایل سوئیچ تایم‌دار/بدون زمان */
+        .switch-wrapper { display: flex; align-items: center; cursor: pointer; gap: 0.75rem; font-weight: 900; font-size: 0.9em; user-select: none; color: var(--text-main); }
+        .switch-input { display: none; }
+        .switch-track { width: 44px; height: 24px; background: var(--bg-input); border-radius: 12px; position: relative; transition: background 0.3s; border: 1.5px solid var(--nav-border); box-sizing: border-box; }
+        .switch-input:checked + .switch-track { background: var(--text-teal); border-color: var(--text-teal); }
+        .switch-thumb { width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; top: 1.5px; left: 2px; transition: transform 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .switch-input:checked + .switch-track .switch-thumb { transform: translateX(20px); }
+        body.dark-mode .switch-thumb { background: #e5e7eb; }
+
+        @media (min-width: 600px) and (orientation: portrait) {
+            .app-container { max-width: 640px; }
+        }
+        @media (orientation: landscape) {
+            .app-container { max-width: 100%; flex-direction: row-reverse; }
+            .eslimi-header { flex: 0 0 200px; height: 100vh; height: 100dvh; border-radius: 0; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; box-shadow: -10px 0 30px rgba(0,0,0,0.05); z-index: 100; }
+            body.dark-mode .eslimi-header { border-bottom: none; border-left: 1px solid #1f2937; box-shadow: none; }
+            .bottom-nav { position: static; flex: 0 0 100px; height: 100vh; height: 100dvh; flex-direction: column; justify-content: center; gap: 0.5rem; border-radius: 0; border: none; border-right: 1px solid var(--nav-border); padding: 1rem 0; margin: 0; box-shadow: 10px 0 30px rgba(0,0,0,0.05); overflow-y: auto; }
+            body.dark-mode .bottom-nav { border-right: 1px solid #2c2c2e; box-shadow: 10px 0 30px rgba(0,0,0,0.3); }
+            .nav-item { width: 85%; padding: 0.75rem 0.5rem; }
+            .tab-content { flex: 1; height: 100vh; height: 100dvh; padding: 2rem; display: none; overflow-y: auto; align-items: flex-start; }
+            .tab-content.active { display: block; }
+            .tab-content > div, .tab-content > details { max-width: 550px; margin-left: auto; margin-right: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<svg style="display: none;">
+    <defs>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></symbol>
+        <symbol id="icon-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></symbol>
+        <symbol id="icon-cog" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></symbol>
+        <symbol id="icon-calendar-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></symbol>
+        <symbol id="icon-pie-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></symbol>
+        <symbol id="icon-chevron-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7" /></symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" /></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7" /></symbol>
+        <symbol id="icon-xmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" /></symbol>
+        <symbol id="icon-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></symbol>
+        <symbol id="icon-paste" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 012-2h2a2 2 0 012 2" /></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    </defs>
+</svg>
+
+<div id="welcome-overlay">
+    <div style="position:absolute; top:15%; left:50%; transform:translate(-50%, -50%); width:250px; height:250px; background:radial-gradient(circle, rgba(251, 191, 36, 0.12) 0%, transparent 70%); border-radius:50%; pointer-events:none; z-index:1;"></div>
+    
+    <div class="mahdi-typography">
+        السلام علیک<br>یا اباصالح المهدی
+    </div>
+    
+    <div style="position:relative; background:var(--bg-card); padding:2.5rem 2rem; border-radius:36px; box-shadow: 0 15px 40px rgba(0,0,0,0.06); width:85%; max-width:400px; margin:2rem 0 3rem 0; z-index:10; border: 1px solid var(--border-main);">
+        <svg style="position:absolute; top:-20px; right:25px; width:60px; height:60px; color:var(--text-teal); opacity:0.1; transform:rotate(180deg);" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <div id="welcome-quote" style="text-align:center; font-weight:700; color:var(--text-main); font-size: 1.05em; line-height: 1.9; position: relative; z-index: 10;"></div>
+    </div>
+    
+    <div id="pin-container" class="hidden" style="width: 100%; max-width: 380px; margin-bottom: 1.5rem; position:relative; z-index:10;">
+        <input type="number" id="login-pin-input" pattern="[0-9]*" inputmode="numeric" maxlength="4" style="width: 100%; text-align: center; letter-spacing: 1em; font-weight: 900; font-size: 1.5rem; border-radius: 24px; box-shadow: 0 5px 15px rgba(0,0,0,0.03);" placeholder="رمز عبور">
+    </div>
+
+    <button id="btn-enter" onclick="enterApp()" class="btn-primary btn-pulse" style="max-width: 350px; width: 85%; background: #0f766e; box-shadow: 0 10px 25px rgba(15, 118, 110, 0.3); border-radius: 36px; padding: 1.35rem; position:relative; z-index:10;">
+        <span id="enter-text" style="font-size: 1.05rem;">بسم الله بگو و وارد برنامه شو</span>
+        <svg style="width: 1.5rem; height: 1.5rem; margin-right: 0.75rem;"><use href="#icon-arrow"></use></svg>
+    </button>
+</div>
+
+<div class="app-container">
+    <header class="eslimi-header">
+        <h1 style="font-weight: 900; font-size: 1.75rem; margin: 0; letter-spacing: -0.5px;">چله‌نشین</h1>
+        <p style="font-weight: 500; font-size: 0.85rem; opacity: 0.9; margin: 0.35rem 0 0 0;">مدیریت هوشمند عادت‌سازی</p>
+    </header>
+
+    <!-- تب خانه -->
+    <div id="tab-home" class="tab-content">
+        
+        <!-- ۱. کادر آیه -->
+        <div class="verse-box">
+            <div style="position:relative; z-index:10; margin-bottom:1.5rem;">
+                <h2 style="font-weight: 900; font-size: 1.35rem; color: var(--text-teal-bold); margin:0;">آیه‌ای از نور</h2>
+                <div style="height:4px; width:50px; background:var(--text-teal); margin:0.75rem auto 0 auto; border-radius:2px;"></div>
+            </div>
+            <p id="verse-text" style="font-weight: 900; font-size: 1.15em; color: var(--text-main); line-height: 2.2; margin-bottom: 1rem; position: relative; z-index: 10;"></p>
+            <p id="verse-translation" style="font-weight: 500; font-size: 0.9em; color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; position: relative; z-index: 10;"></p>
+            
+            <details style="margin-bottom: 1.5rem; text-align: right; background: var(--bg-input); border-radius: 20px; padding: 0.5rem 1rem; position: relative; z-index: 10;">
+                <summary style="cursor: pointer; font-weight: 700; font-size: 0.85em; color: var(--text-teal-bold); display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0;">
+                    <span style="display:flex; align-items:center; gap:0.5rem;"><svg style="width:1.2rem;height:1.2rem;"><use href="#icon-info"></use></svg> شرح و تفسیر (تفسیر نور)</span>
+                    <svg class="details-arrow" style="width: 1rem; height: 1rem; transition: transform 0.3s;"><use href="#icon-chevron-left"></use></svg>
+                </summary>
+                <div id="verse-tafsir" style="padding-top: 0.75rem; font-size: 0.85em; color: var(--text-muted); line-height: 1.8; border-top: 1px solid rgba(13,148,136,0.1); margin-top: 0.25rem;">
+                </div>
+            </details>
+
+            <button onclick="changeVerse()" class="btn-primary" style="padding: 0.85rem 1.5rem; font-size: 0.9em; width: auto; margin: 0 auto; position: relative; z-index: 10; border-radius: 20px; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2);">
+                <svg style="width: 1.2rem; height: 1.2rem; margin-left: 0.5rem;"><use href="#icon-sync"></use></svg> تغییر آیه
+            </button>
+        </div>
+
+        <!-- ۲. کادر تنظیمات (همیشه باز) -->
+        <div class="card" style="border: 2px solid rgba(13, 148, 136, 0.15);">
+            <div style="font-weight: 900; font-size: 1.1em; display: flex; align-items: center; color: var(--text-main); margin-bottom: 1.5rem;">
+                <span style="background:var(--bg-input); padding:0.6rem; border-radius:16px; margin-left:0.75rem; color:var(--text-teal); display:flex;"><svg style="width: 1.5rem; height: 1.5rem;"><use href="#icon-cog"></use></svg></span> تنظیمات برنامه
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="font-weight: 700; font-size: 0.95em;">تم برنامه:</label>
+                <select id="dark-mode-select" onchange="toggleDarkMode()" style="padding: 0.75rem 1rem; width: 140px; font-weight: 700; font-size: 0.85em;">
+                    <option value="light">روز (روشن)</option>
+                    <option value="dark">شب (مشکی خالص)</option>
+                </select>
+            </div>
+            <div class="divider"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="font-weight: 700; font-size: 0.95em;">اندازه متون:</label>
+                <select id="app-font-size-select" onchange="changeAppFontSize()" style="padding: 0.75rem 1rem; width: 140px; font-weight: 700; font-size: 0.85em;">
+                    <option value="12px">خیلی کوچک</option>
+                    <option value="13px">کمی کوچک</option>
+                    <option value="14px" selected>متوسط</option>
+                    <option value="16px">بزرگ</option>
+                    <option value="18px">خیلی بزرگ</option>
+                    <option value="20px">غول‌پیکر</option>
+                </select>
+            </div>
+            <div class="divider"></div>
+            <div>
+                <label style="font-weight: 700; font-size: 0.95em; display: block; margin-bottom: 0.75rem;">امنیت و رمز عبور:</label>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button onclick="openPinSetup()" style="flex: 1; background: var(--bg-input); color: var(--text-teal-bold); border-radius: 20px; padding: 1rem; font-weight: 700; cursor: pointer;">ایجاد رمز</button>
+                    <button onclick="removePin()" style="flex: 1; background: var(--bg-emergency-off); color: #ef4444; border-radius: 20px; padding: 1rem; font-weight: 700; cursor: pointer;">حذف رمز</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ۳. کادر آموزش استفاده -->
+        <details class="card" style="padding:0; overflow:hidden; border: 1px solid rgba(245, 158, 11, 0.2); background: rgba(245, 158, 11, 0.02);">
+            <summary style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem; cursor:pointer; font-weight:900; font-size:1.1em; color:var(--text-main);">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <span style="background:rgba(245, 158, 11, 0.1); padding:0.6rem; border-radius:16px; color:#f59e0b; display:flex;"><svg style="width: 1.5rem; height: 1.5rem;"><use href="#icon-info"></use></svg></span>
+                    آموزش استفاده از نرم‌افزار
+                </div>
+                <svg class="details-arrow" style="width: 1rem; height: 1rem; color:var(--text-muted); transition: transform 0.4s;"><use href="#icon-chevron-left"></use></svg>
+            </summary>
+            <div class="settings-content" style="padding: 0 1.5rem 1.5rem 1.5rem; font-size: 0.9em; line-height: 1.9; color: var(--text-muted);">
+                <p style="margin-top:0;"><b>۱. ایجاد عادت و تعریف لقمه‌ها:</b> ابتدا در تب «عادت‌ها» یک عادت جدید بسازید. پس از ایجاد، روی نام آن کلیک کنید تا بتوانید سه لقمه برای آن تعریف کنید:</p>
+                <ul style="padding-right: 1.5rem; margin-top: 0.5rem; margin-bottom: 1rem;">
+                    <li><strong style="color:var(--text-main); font-weight:900;">لقمه عالی (ستاره):</strong> مخصوص روزهایی است که عادت خود را به کامل‌ترین و بهترین شکل ممکن و فراتر از میزان حداقل (لقمه کوچک) انجام داده‌اید.</li>
+                    <li><strong style="color:var(--text-main); font-weight:900;">لقمه کوچک:</strong> میزانی که خودتان را موظف می‌دانید هر روز انجامش دهید.</li>
+                    <li><strong style="color:var(--text-main); font-weight:900;">لقمه ویژه:</strong> تقریباً نصف لقمه کوچک است؛ مخصوص روزهایی که مشغله پیش‌بینی نشده‌ای دارید.</li>
+                    <li><strong style="color:var(--text-main); font-weight:900;">لقمه اضطراری:</strong> کمترین حالت ممکن برای یک کار (مثلاً فقط ۱ دقیقه). سعی کنید تا حد امکان از این لقمه استفاده نکنید.</li>
+                </ul>
+                <p><i>مثال برای عادت کتابخوانی: لقمه کوچک ۱۰ دقیقه، ویژه ۵ دقیقه، اضطراری ۱ دقیقه. (یادتان باشد می‌توانید با توجه به بازخوردی که از خودتان می‌گیرید، این لقمه‌ها را تغییر دهید).</i></p>
+                <div class="divider"></div>
+                <p><b>۲. مدیریت عادت:</b> هر روز وارد تب «ثبت روزانه» شوید و مشخص کنید برای هر عادت کدام لقمه را استفاده کرده‌اید. اگر در همان بخش روی عادت کلیک کنید، نمای کلی وضعیتتان به شما نمایش داده می‌شود.</p>
+                <div class="divider"></div>
+                <p><b>۳. بکاپ‌گیری (بسیار مهم):</b> اطلاعات شما در حافظه کَش مرورگر گوشی ذخیره می‌شود. اگر به هر دلیلی این حافظه پاک شود، کل داده‌ها از بین می‌رود! حتماً هر چند وقت یک‌بار از کادر پایین، از نرم‌افزار بکاپ بگیرید.</p>
+                <p style="color:#ef4444; font-weight:700;">سعی کنید متن بکاپ را فقط در بخش یادداشت‌های (Note) گوشی ذخیره کنید، ذخیره در پیام‌رسان‌ها ممکن است باعث خرابی متن و خطا در هنگام بازیابی شود.</p>
+                <div class="divider"></div>
+                <p><b>۴. برنامه‌ها و تقویم:</b> در تب جدید «برنامه‌ها»، می‌توانید کارهایی که تاریخ مشخص دارند را در تقویم ثبت کنید تا سیستم کارهای امروز و عقب‌افتاده را مدیریت کند. همچنین کارهای آزاد را یادداشت کنید تا ذهنتان خلوت شود.</p>
+                <div class="divider"></div>
+                <p><b>۵. پشتیبانی:</b> در صورت بروز هرگونه مشکل یا نیاز به راهنمایی، به آیدی <b>@ImamHadiZn_Admin</b> در پیام‌رسان ایتا پیام دهید تا شما را راهنمایی کنیم.</p>
+            </div>
+        </details>
+
+        <!-- ۴. کادر بکاپ -->
+        <div class="card" style="background: rgba(59, 130, 246, 0.03); border: 1px solid rgba(59, 130, 246, 0.1);">
+            <h3 style="font-weight: 900; color: #2563eb; font-size: 1em; display: flex; align-items: center; margin-bottom: 0.75rem;">
+                <svg style="width: 1.2rem; height: 1.2rem; margin-left: 0.5rem;"><use href="#icon-shield"></use></svg> پشتیبان‌گیری متنی
+            </h3>
+            <p style="font-size: 0.8em; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; font-weight: 500;">
+                برای حفظ امنیت داده‌ها در بلندمدت، دکمه کپی بکاپ را زده و متن دریافتی را <strong style="color:var(--text-main);">فقط در یادداشت‌های (Note) گوشی خود</strong> ذخیره کنید.
+            </p>
+            <div style="display: flex; gap: 0.5rem;">
+                <button onclick="copyBackupText()" style="flex: 1; background: #3b82f6; color: #fff; padding: 1rem; border-radius: 20px; font-size: 0.85em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(59,130,246,0.3);">
+                    کپی بکاپ
+                </button>
+                <button onclick="pasteBackupText()" style="flex: 1; background: var(--bg-card); color: #3b82f6; border: 2px solid #bfdbfe; padding: 1rem; border-radius: 20px; font-size: 0.85em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    بازیابی بکاپ
+                </button>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.8em; color: var(--text-muted); margin-top: 2.5rem; margin-bottom: 8.5rem; font-weight: 700; opacity: 0.6; line-height:1.8; position: relative; z-index: 10;">
+            تهیه شده توسط تیم برنامه‌نویسی<br>مجموعه امام هادی علیه‌السلام زنجان
+        </div>
+    </div>
+
+    <!-- تب عادت‌ها -->
+    <div id="tab-tasks" class="tab-content">
+        <div class="card" style="padding: 1.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <input type="text" id="new-task-input" placeholder="عادت جدید (مثال: ورزش، قرآن...)" style="font-weight: 700; width: 100%; box-sizing: border-box;">
+                
+                <div style="display: flex; gap: 0.5rem; align-items: center; background: var(--bg-input); padding: 0.5rem 1rem; border-radius: 24px;">
+                    <label style="font-size: 0.85em; font-weight: 700; white-space: nowrap; display: flex; align-items: center;">
+                        <svg style="width: 1.2rem; height: 1.2rem; margin-left: 0.5rem; color: var(--text-teal);"><use href="#icon-calendar"></use></svg> شروع از:
+                    </label>
+                    <select id="new-task-date-type" onchange="toggleCustomDateInput()" style="background: transparent; font-weight: 700; font-size: 0.85em; flex: 1; padding: 0.5rem;">
+                        <option value="today">همین امروز</option>
+                        <option value="custom">انتخاب تاریخ</option>
+                    </select>
+                </div>
+                
+                <div id="new-task-date-custom" class="jalali-picker-container" style="display: none;">
+                    <select id="task-jd"></select>
+                    <select id="task-jm">
+                        <option value="1">فروردین</option><option value="2">اردیبهشت</option><option value="3">خرداد</option>
+                        <option value="4">تیر</option><option value="5">مرداد</option><option value="6">شهریور</option>
+                        <option value="7">مهر</option><option value="8">آبان</option><option value="9">آذر</option>
+                        <option value="10">دی</option><option value="11">بهمن</option><option value="12">اسفند</option>
+                    </select>
+                    <select id="task-jy"></select>
+                </div>
+                
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+                    <button id="btn-add-task" onclick="addTask()" class="btn-primary" style="flex: 1;">افزودن عادت</button>
+                    <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden" style="background: var(--bg-input); color: var(--text-main); border-radius: 24px; padding: 1.25rem; font-weight: 700; flex: 1; cursor: pointer;">انصراف</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tasks-list" style="display: flex; flex-direction: column; position:relative;"></div>
+    </div>
+
+    <!-- تب ثبت روزانه -->
+    <div id="tab-tracker" class="tab-content active">
+        <div class="card" style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; position: relative; margin-bottom: 1.5rem;">
+            <button onclick="changeDay(-1)" style="width: 3rem; height: 3rem; border-radius: 20px; background: var(--bg-input); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <svg style="width: 1.25rem; height: 1.25rem;"><use href="#icon-chevron-right"></use></svg>
+            </button>
+            <div style="text-align: center; flex: 1;">
+                <div id="tracker-date-display" style="font-weight: 900; color: var(--text-teal-bold); font-size: 1.1em;"></div>
+                <div style="font-size:0.75em; color:var(--text-muted); font-weight:700; margin-top:0.25rem;">ثبت وضعیت چله‌ها</div>
+            </div>
+            <button onclick="changeDay(1)" style="width: 3rem; height: 3rem; border-radius: 20px; background: var(--bg-input); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <svg style="width: 1.25rem; height: 1.25rem;"><use href="#icon-chevron-left"></use></svg>
+            </button>
+        </div>
+        <div id="tracker-content" style="position:relative; display: flex; flex-direction: column;"></div>
+    </div>
+
+    <!-- تب گزارش -->
+    <div id="tab-report" class="tab-content">
+        <div id="report-details" style="position:relative; display: flex; flex-direction: column;"></div>
+    </div>
+
+    <!-- تب برنامه‌ها -->
+    <div id="tab-programs" class="tab-content" style="font-size: 0.9em;">
+        <!-- فرم یکپارچه ثبت برنامه (به صورت کشویی و پریمیوم) -->
+        <details id="prog-form-container" class="card" style="padding: 0; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--bg-card), var(--bg-input)); border: 1px solid rgba(13,148,136,0.15); overflow:hidden;">
+            <summary style="padding: 1.25rem 1.5rem; font-weight: 900; color: var(--text-teal-bold); display: flex; align-items: center; justify-content: space-between; font-size: 1.1em; cursor:pointer; user-select:none;">
+                <span style="display:flex; align-items:center;"><svg style="width: 1.4rem; height: 1.4rem; margin-left: 0.5rem;"><use href="#icon-calendar-check"></use></svg> <span id="prog-form-title">افزودن کار جدید</span></span>
+                <svg class="details-arrow" style="width: 1rem; height: 1rem; color:var(--text-teal); transition: transform 0.4s;"><use href="#icon-chevron-left"></use></svg>
+            </summary>
+            
+            <div class="settings-content" style="padding: 0 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid rgba(13,148,136,0.1); margin-top: 0.5rem; padding-top: 1.25rem;">
+                <input type="text" id="new-prog-title" placeholder="عنوان کار (مثلاً: خریدهای فروشگاه، تماس‌ها...)" style="font-weight: 900; width: 100%; box-sizing: border-box; background: var(--bg-card); box-shadow: var(--shadow-sm); border: 1px solid var(--nav-border);">
+                <textarea id="new-prog-desc" placeholder="توضیحات (اختیاری)..." style="font-weight: 500; width: 100%; box-sizing: border-box; background: var(--bg-card); resize: vertical; min-height: 80px; box-shadow: var(--shadow-sm); border: 1px solid var(--nav-border);"></textarea>
+                
+                <!-- بخش چک‌لیست (زیردسته‌ها) -->
+                <div style="background: var(--bg-card); padding: 1.25rem; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--nav-border);">
+                    <label style="font-size:0.9em; font-weight:900; color:var(--text-main); margin-bottom:0.75rem; display:block;">زیردسته‌ها (چک‌لیست):</label>
+                    <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+                        <input type="text" id="new-prog-subtask" placeholder="مثلاً: گوجه، خیار..." style="flex:1; background:var(--bg-input); padding:0.85rem 1rem; border-radius:16px;">
+                        <button onclick="addTempSubtask()" style="background:rgba(13,148,136,0.1); color:var(--text-teal-bold); font-weight:900; padding:0 1.25rem; border-radius:16px; cursor:pointer; transition:all 0.2s;">افزودن</button>
+                    </div>
+                    <div id="new-prog-subtasks-list"></div>
+                </div>
+                
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); padding: 1.25rem; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--nav-border);">
+                    <label class="switch-wrapper">
+                        <input type="checkbox" id="new-prog-has-date" class="switch-input" onchange="toggleProgHasDate()">
+                        <div class="switch-track"><div class="switch-thumb"></div></div>
+                        <span style="font-weight: 900;">کار زمان‌دار است؟</span>
+                    </label>
+                </div>
+
+                <div id="prog-date-section" style="display: none; flex-direction: column; gap: 1rem; background: rgba(13,148,136,0.05); padding: 1.25rem; border-radius: 24px; border: 1px dashed rgba(13,148,136,0.3);">
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <label style="font-size: 0.9em; font-weight: 900; color: var(--text-teal-bold); white-space: nowrap;">زمان:</label>
+                        <select id="new-prog-date-type" onchange="toggleProgDateInput()" style="background: var(--bg-card); font-weight: 700; font-size: 0.9em; flex: 1; padding: 0.85rem; box-shadow: var(--shadow-sm); border-radius: 16px;">
+                            <option value="today">همین امروز</option>
+                            <option value="tomorrow">فردا</option>
+                            <option value="custom">انتخاب تاریخ دقیق</option>
+                        </select>
+                    </div>
+                    <div id="new-prog-date-custom" class="jalali-picker-container" style="display: none;">
+                        <select id="prog-jd" style="background: var(--bg-card); box-shadow: var(--shadow-sm); border-radius: 16px;"></select>
+                        <select id="prog-jm" style="background: var(--bg-card); box-shadow: var(--shadow-sm); border-radius: 16px;">
+                            <option value="1">فروردین</option><option value="2">اردیبهشت</option><option value="3">خرداد</option>
+                            <option value="4">تیر</option><option value="5">مرداد</option><option value="6">شهریور</option>
+                            <option value="7">مهر</option><option value="8">آبان</option><option value="9">آذر</option>
+                            <option value="10">دی</option><option value="11">بهمن</option><option value="12">اسفند</option>
+                        </select>
+                        <select id="prog-jy" style="background: var(--bg-card); box-shadow: var(--shadow-sm); border-radius: 16px;"></select>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; border-top: 1px solid rgba(13,148,136,0.1); padding-top: 1rem;">
+                        <label style="font-size: 0.9em; font-weight: 900; color: var(--text-teal-bold); white-space: nowrap;">تکرار:</label>
+                        <select id="new-prog-recurrence" style="background: var(--bg-card); font-weight: 700; font-size: 0.9em; flex: 1; padding: 0.85rem; box-shadow: var(--shadow-sm); border-radius: 16px;">
+                            <option value="none">بدون تکرار (فقط یکبار)</option>
+                            <option value="daily">هر روز</option>
+                            <option value="weekly">هر هفته</option>
+                            <option value="monthly">هر ماه</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+                    <button id="btn-add-prog" onclick="addUnifiedProgram()" class="btn-primary" style="padding: 1.25rem; font-size: 1.05em; border-radius: 20px; flex: 2;">ثبت کار</button>
+                    <button id="btn-delete-prog" onclick="deleteEditedProgram()" class="hidden" style="background: var(--bg-emergency-off); color: #ef4444; border-radius: 20px; padding: 1.25rem; font-weight: 900; flex: 1; cursor: pointer; font-size: 1.05em; border: 1px solid var(--nav-border);"><svg style="width:1.2rem;height:1.2rem; margin:auto;"><use href="#icon-trash"></use></svg></button>
+                    <button id="btn-cancel-prog" onclick="cancelProgEdit()" class="hidden" style="background: var(--bg-input); color: var(--text-main); border-radius: 20px; padding: 1.25rem; font-weight: 900; flex: 1; cursor: pointer; font-size: 1.05em; border: 1px solid var(--nav-border);">انصراف</button>
+                </div>
+            </div>
+        </details>
+
+        <!-- لیست یکپارچه و هوشمند -->
+        <div class="card" style="padding: 1.5rem; background: var(--bg-card);">
+            <!-- نوار تقویم ماهانه -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; background: var(--bg-input); border-radius: 20px; padding: 0.5rem;">
+                <button onclick="changeProgMonth(-1)" style="width: 2.5rem; height: 2.5rem; border-radius: 16px; background: var(--bg-card); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-sm);">
+                    <svg style="width: 1rem; height: 1rem;"><use href="#icon-chevron-right"></use></svg>
+                </button>
+                <div style="text-align: center; flex: 1;">
+                    <div id="prog-month-display" style="font-weight: 900; color: var(--text-teal-bold); font-size: 1em;"></div>
+                </div>
+                <button onclick="changeProgMonth(1)" style="width: 2.5rem; height: 2.5rem; border-radius: 16px; background: var(--bg-card); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-sm);">
+                    <svg style="width: 1rem; height: 1rem;"><use href="#icon-chevron-left"></use></svg>
+                </button>
+            </div>
+
+            <!-- کانتینر لیست -->
+            <div id="unified-prog-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+        </div>
+    </div>
+
+    <!-- ناوبری -->
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="switchTab('home', this)"><svg><use href="#icon-home"></use></svg><span>خانه</span></div>
+        <div class="nav-item" onclick="switchTab('tasks', this)"><svg><use href="#icon-list"></use></svg><span>عادت‌ها</span></div>
+        <div class="nav-item active" onclick="switchTab('tracker', this)"><svg><use href="#icon-calendar-check"></use></svg><span>ثبت روزانه</span></div>
+        <div class="nav-item" onclick="switchTab('programs', this)"><svg><use href="#icon-calendar"></use></svg><span>کارها</span></div>
+        <div class="nav-item" onclick="switchTab('report', this)"><svg><use href="#icon-pie-chart"></use></svg><span>گزارش</span></div>
+    </nav>
+</div>
+
+<div id="msg-box" class="msg-box-overlay">
+    <div class="msg-box" id="msg-box-content"></div>
+</div>
+
+<script>
+    // --- سیستم صدای آفلاین ---
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    function playTickSound() {
+        try {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+            osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05);
+            gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); 
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.05);
+        } catch(e) {}
+    }
+
+    // --- گنجینه احادیث ---
+    const rawQuotes = [
+        "ارزش هر انسانی به اندازه همتی است که دارد. (امام علی ع)",
+        "کار اندکی که بر آن مداومت ورزی، از کار بسیاری که از آن خسته شوی امیدوارکننده‌تر است. (امام علی ع)",
+        "هر کس امروز و فردایش برابر باشد، زیانکار است. (امام صادق ع)",
+        "مداومت بر عمل، هر چند اندک باشد، بهتر از عمل بسیاری است که آن را رها کنی. (پیامبر اکرم ص)",
+        "تنبلی و بی‌حوصلگی، کلید هر بدی و شر است. (امام باقر ع)",
+        "هیچ شرافتی مانند بلندهمتی نیست. (امام علی ع)",
+        "پیروزی در گرو اراده قوی و تلاش پیگیر است. (امام علی ع)",
+        "آفت موفقیت، تنبلی و به تعویق انداختن کارهاست. (امام علی ع)",
+        "کسی که اراده‌اش سست باشد، اعمالش ضایع می‌گردد. (امام علی ع)",
+        "برنامه‌ریزی، نیمی از زندگی و موفقیت است. (امام علی ع)",
+        "شجاع‌ترین مردم کسی است که بر هوای نفس خود غلبه کند. (پیامبر اکرم ص)",
+        "شکیبایی، کلید گشایش هر کاری است. (امام علی ع)",
+        "کسی که به وقت خود اهمیت ندهد، به هیچ چیز اهمیت نداده است. (امام علی ع)",
+        "عادت‌های خوب، سرمایه‌های جاودانه‌اند. (امام علی ع)",
+        "کار نیک را به تأخیر نینداز، شاید فرصت دیگری نیابی. (امام علی ع)",
+        "بهترین کارها آن است که با دوام‌تر باشد، اگر چه اندک باشد. (امام باقر ع)",
+        "همت‌های بلند، کوه‌های مشکلات را از جا می‌کند. (امام علی ع)",
+        "هر که بر رنج صبر کند، به گنج دست یابد. (امام هادی ع)",
+        "اراده، کلید درهای بسته است. (امام علی ع)",
+        "وقت، طلای نابی است که بازگشت ندارد. (امام علی ع)",
+        "فرصت‌ها چون ابر می‌گذرند، فرصت‌های نیک را دریابید. (امام علی ع)",
+        "شخصیت انسان در لابه‌لای انتخاب‌های او شکل می‌گیرد. (امام علی ع)",
+        "نظم در کارها، باعث برکت عمر است. (امام علی ع)",
+        "پایانِ شکیبایی، پیروزی و موفقیت است. (امام علی ع)",
+        "هر کس بر نفس خویش پیروز شود، بر همه‌چیز پیروز شده است. (امام علی ع)",
+        "کسی که هدف نداشته باشد، به هدف دیگران تبدیل می‌شود. (امام علی ع)",
+        "تلاش بدون برنامه، مانند تیراندازی در تاریکی است. (امام علی ع)",
+        "عجله، آفت خرد و منطق است. (امام علی ع)",
+        "هیچ دارویی مؤثرتر از صبر نیست. (امام علی ع)",
+        "خردمند کسی است که از اشتباهات گذشته درس بگیرد. (امام علی ع)",
+        "هر تغییر بزرگی، از یک تصمیم کوچک آغاز می‌شود. (امام علی ع)",
+        "باور به خود، اولین قدم در مسیر موفقیت است. (امام علی ع)",
+        "کسی که ارزش زمان را بداند، از لحظه‌ها کوه می‌سازد. (امام علی ع)",
+        "پایان کارها را از ابتدا بیندیش تا پشیمان نشوی. (امام علی ع)",
+        "پایداری در مسیر درست، سخت‌تر از شروع آن است. (امام صادق ع)",
+        "موفقیت، نتیجه ترکیب تلاش و توکل است. (امام جواد ع)",
+        "امید، بال‌های پرواز روح است. (امام علی ع)",
+        "کسی که بر کارهای خود مسلط نباشد، کارهایش بر او مسلط می‌شوند. (امام علی ع)",
+        "نماز، قلعه و دژی است که مؤمن را از حملات شیطان حفظ می‌کند. (امام علی ع)",
+        "کسی که نماز را سبک بشمارد، به شفاعت ما نمی‌رسد. (امام صادق ع)",
+        "نماز اول وقت، خشنودی خداوند را در پی دارد. (پیامبر اکرم ص)",
+        "هیچ عملی نزد خداوند محبوب‌تر از نماز نیست. (امام صادق ع)",
+        "دانش، گنجی است که با خرج کردن کم نمی‌شود. (امام علی ع)",
+        "یک ساعت تفکر، از یک سال عبادت بدون تفکر برتر است. (امام رضا ع)",
+        "کتاب، بوستان‌های دانشمندان است. (امام علی ع)",
+        "هر کس با کتاب آرامش یابد، هیچ آرامشی را از دست نداده است. (امام علی ع)",
+        "علم و دانش، چراغ عقل و راهنمای انسان است. (امام حسن ع)",
+        "هر چیزی زکاتی دارد و زکات دانش، نشر آن است. (امام علی ع)",
+        "علم، قدرت است؛ هر کس آن را بیابد پیروز می‌شود. (امام علی ع)",
+        "پرسیدن، کلید گنجینه‌های دانش است. (پیامبر اکرم ص)",
+        "تداوم در کار نیک، از خود کار نیک با ارزش‌تر است. (امام سجاد ع)",
+        "هیچ پشتیبانی استوارتر از مشورت نیست. (امام علی ع)",
+        "انسان با اراده، از خارزار گلستان می‌سازد. (امام هادی ع)",
+        "بهترینِ شما کسی است که امروز او از دیروزش بهتر باشد. (پیامبر اکرم ص)",
+        "شروع کردن، نصف انجام دادن است. (امام علی ع)",
+        "فردا را فدای امروز نکن، شاید فردایی نباشد. (امام علی ع)",
+        "ارزش هر کار، به استقامت در آن است. (امام باقر ع)",
+        "مؤمن، وقت خود را به بطالت نمی‌گذراند. (امام کاظم ع)",
+        "نظم، مایه استحکام امور است. (امام علی ع)",
+        "کسی که سستی کند، حقوق خود را ضایع کرده است. (امام علی ع)",
+        "در انجام کار نیک، شتاب کنید پیش از آنکه مانعی پیش آید. (امام صادق ع)",
+        "فرصت‌ها به سرعت ابرها می‌گذرند، آن‌ها را غنیمت شمارید. (امام علی ع)",
+        "خداوند کسی را دوست دارد که وقتی کاری انجام می‌دهد، آن را محکم کاری کند. (پیامبر اکرم ص)",
+        "موفقیت با برنامه‌ریزی متولد می‌شود و با استقامت رشد می‌کند. (امام علی ع)",
+        "تنبلی، مانع رسیدن به آرزوهاست. (امام علی ع)",
+        "آنکه در پی هدف بزرگی است، باید سختی‌های بزرگی را تحمل کند. (امام علی ع)",
+        "اراده‌های استوار، موانع را به پل تبدیل می‌کنند. (امام علی ع)",
+        "عمر تو، سرمایه توست؛ آن را در چه راهی خرج می‌کنی؟ (امام صادق ع)",
+        "کسی که کارهایش را به تعویق می‌اندازد، زمان را از دست داده است. (امام علی ع)",
+        "ایمان، به حرف نیست؛ به عمل و پایداری است. (امام صادق ع)",
+        "هر که در راه خدا تلاش کند، راه‌های سعادت به او نشان داده می‌شود. (امام هادی ع)",
+        "عمل خالصانه، هرچند اندک، مایه نجات است. (امام جواد ع)",
+        "خواندن قرآن، زنگار دل را می‌شوید. (پیامبر اکرم ص)",
+        "کسی که با قرآن مأنوس باشد، هرگز احساس تنهایی نمی‌کند. (امام سجاد ع)",
+        "علم بدون عمل، مانند درختی است که میوه ندهد. (پیامبر اکرم ص)",
+        "هیچ گنجی به اندازه علم، به انسان عزت نمی‌بخشد. (امام علی ع)",
+        "صبر در برابر سختی‌ها، کلید درهای رحمت است. (امام کاظم ع)",
+        "پایانِ تاریکی، روشنایی است؛ اگر با صبر همراه شود. (امام رضا ع)",
+        "هیچ اراده‌ای با توکل بر خدا، شکست نمی‌خورد. (امام جواد ع)",
+        "کسی که به خود اعتماد نکند، به هیچ چیز اعتماد نخواهد کرد. (امام علی ع)",
+        "قوی‌ترینِ مردم کسی است که بر خشم خود مسلط باشد. (پیامبر اکرم ص)",
+        "بخشش، نشانه‌ی بزرگی روح است. (امام عسکری ع)",
+        "انسان موفق، کسی است که از اشتباهاتش نردبان بسازد. (امام علی ع)",
+        "کسی که امروز را از دست بدهد، فردا را نخواهد یافت. (امام علی ع)",
+        "هر نفسی که می‌کشید، یک قدم به خط پایان نزدیک می‌شوید. (امام علی ع)",
+        "عمر، کوتاه است؛ آن را با کارهای بیهوده هدر نده. (امام صادق ع)",
+        "بهترینِ جوانان شما کسانی هستند که در راه کسب علم تلاش می‌کنند. (پیامبر اکرم ص)",
+        "خرد، انسان را از لغزش‌ها حفظ می‌کند. (امام رضا ع)",
+        "هیچ دارویی تلخ‌تر و مؤثرتر از اعتراف به اشتباه نیست. (امام علی ع)",
+        "کسی که هدفش رضای خدا باشد، هرگز خسته نمی‌شود. (امام خمینی ره)",
+        "اراده، موتوری است که قطار موفقیت را به حرکت درمی‌آورد. (امام علی ع)",
+        "نماز، ستون دین است؛ اگر پذیرفته شود، کارهای دیگر هم پذیرفته می‌شود. (امام باقر ع)",
+        "هیچ عبادتی مانند تفکر در آفرینش خداوند نیست. (امام رضا ع)",
+        "کتاب، بهترین همنشین در خلوت است. (امام صادق ع)",
+        "هر کس روزی یک آیه قرآن با تدبر بخواند، دلش زنده می‌شود. (امام عسکری ع)",
+        "مداومت در کار، راز موفقیت‌های بزرگ است. (امام علی ع)",
+        "کسی که بهانه می‌آورد، هرگز پیشرفت نمی‌کند. (امام علی ع)",
+        "شجاعت، یعنی ایستادگی در برابر وسوسه‌های نفس. (امام علی ع)",
+        "نیت پاک، کار اندک را برکت می‌بخشد. (امام صادق ع)",
+        "همت عالی، نشانه بزرگی روح است. (امام علی ع)",
+        "بهترین کارها، کاری است که با برنامه‌ریزی آغاز شود و با استقامت پایان یابد. (امام علی ع)",
+        "کسی که دو روزش مساوی باشد زیان‌کار است، پس هر روزت را بهتر بساز. (امام صادق ع)"
+    ];
+
+    // گنجینه آیات
+    const rawVerses = [
+        {a: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", t: "پس به یقین با سختی آسانی است. (انشراح/۵)", d: "پیام آیه: سختی‌ها و مشکلات، درون خود آسانی و گشایش به همراه دارند. این وعده قطعی الهی برای امیدوار کردن مؤمنان در برابر چالش‌هاست."},
+        {a: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", t: "همانا خداوند با صابران است. (بقره/۱۵۳)", d: "پیام آیه: صبر، کلید حمایت الهی است. هر جا که پایداری و مقاومت باشد، امداد و یاری خداوند نیز همان جاست."},
+        {a: "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", t: "و هر کس بر خدا توکل کند، خدا برایش کافی است. (طلاق/۳)", d: "پیام آیه: توکل به معنای ترک تلاش نیست، بلکه یعنی پس از انجام وظیفه، کار را به خدا بسپاریم. در این صورت او تمام نیازهای ما را کفایت می‌کند."},
+        {a: "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى", t: "و برای انسان بهره‌ای جز سعی و کوشش او نیست. (النجم/۳۹)", d: "پیام آیه: سعادت و موفقیت انسان تنها در گرو تلاش و اراده خود اوست. هیچ پاداشی بدون زحمت و عمل به دست نمی‌آید."},
+        {a: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", t: "آگاه باشید که تنها با یاد خدا دلها آرام می‌گیرد. (رعد/۲۸)", d: "پیام آیه: آرامش واقعی و درمان اضطراب‌های زندگی، تنها در گرو ارتباط قلبی با خالق هستی و یادآوری قدرت اوست."},
+        {a: "إِنْ يَنْصُرْكُمُ اللَّهُ فَلَا غَالِبَ لَكُمْ", t: "اگر خداوند شما را یاری کند، هیچ کس بر شما پیروز نخواهد شد. (آل عمران/۱۶۰)", d: "پیام آیه: قدرت الهی مافوق تمام قدرت‌هاست. اگر در مسیر حق باشیم و یاری او را جلب کنیم، هیچ مانعی نمی‌تواند ما را متوقف کند."},
+        {a: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ", t: "و از صبر و نماز یاری بجویید. (بقره/۴۵)", d: "پیام آیه: نماز و مقاومت، دو اهرم قدرت برای عبور از بحران‌ها هستند. نماز ارتباط با مبدأ قدرت و صبر نشانه ظرفیت انسان است."},
+        {a: "إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ", t: "قطعاً خداوند پاداش نیکوکاران را تباه نمی‌کند. (توبه/۱۲۰)", d: "پیام آیه: هیچ کار نیکی در دستگاه الهی گم نمی‌شود. حتی کوچکترین گام‌های مثبت و کارهای خوب، ثبت و پاداش داده می‌شوند."},
+        {a: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", t: "خداوند هیچ کس را جز به اندازه توانش تکلیف نمی‌کند. (بقره/۲۸۶)", d: "پیام آیه: تکالیف و انتظارات الهی کاملاً با ظرفیت انسان‌ها همخوان است. پس در انجام وظایف، بهانه تراشی جایز نیست."},
+        {a: "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ", t: "و پروردگار شما گفت: مرا بخوانید تا شما را اجابت کنم. (غافر/۶۰)", d: "پیام آیه: دعا، گفتگو با خدا و کلید حل مشکلات است. خداوند تضمین کرده که اگر خالصانه او را بخوانیم، حتماً پاسخ خواهد داد."},
+        {a: "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا", t: "و کسانی که در راه ما تلاش کنند، قطعاً راه‌های خود را به آنان نشان خواهیم داد. (عنکبوت/۶۹)", d: "پیام آیه: شرط هدایت و رسیدن به مقصد، تلاش و مجاهدت در مسیر الهی است. اگر حرکت کنیم، خدا مسیر را روشن می‌کند."},
+        {a: "فَاذْكُرُونِي أَذْكُرْكُمْ", t: "پس مرا یاد کنید تا شما را یاد کنم. (بقره/۱۵۲)", d: "پیام آیه: ارتباط با خدا یک مسیر دوطرفه است. هرگاه ما به یاد او باشیم و فرمانش را ببریم، او نیز با لطف و رحمتش به یاد ما خواهد بود."},
+        {a: "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى", t: "و به زودی پروردگارت به تو عطا خواهد کرد تا خشنود شوی. (الضحی/۵)", d: "پیام آیه: خداوند به بندگان خاص و تلاشگر خود وعده پاداش‌های بی‌نظیری داده است که مایه رضایت کامل آن‌ها خواهد شد."},
+        {a: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", t: "مسلماً با سختی آسانی است. (انشراح/۶)", d: "پیام آیه: تأکید مجدد بر اینکه آسانی پس از سختی نمی‌آید، بلکه در دلِ همان سختی، راه گشایش نهفته است."},
+        {a: "وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ", t: "و توفیق من جز به یاری خدا نیست. (هود/۸۸)", d: "پیام آیه: انسان نباید به توانمندی‌های خود مغرور شود. هر موفقیت و دستاوردی، نیازمند اراده و توفیق الهی است."},
+        {a: "إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ", t: "همانا خداوند توکل‌کنندگان را دوست دارد. (آل عمران/۱۵۹)", d: "پیام آیه: اعتماد به خدا و سپردن امور به دست او، علاوه بر حل مشکلات، محبت و رضایت الهی را نیز در پی دارد."},
+        {a: "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ", t: "و صبر کن، و صبر تو جز به توفیق خدا نیست. (نحل/۱۲۷)", d: "پیام آیه: حتی برای صبر کردن و استقامت ورزیدن نیز باید از خدا کمک خواست. پایداری نیازمند امداد غیبی است."},
+        {a: "يَهْدِي بِهِ اللَّهُ مَنِ اتَّبَعَ رِضْوَانَهُ سُبُلَ السَّلَامِ", t: "خداوند به وسیله آن کسانی را که در پی خشنودی اویند هدایت می‌کند. (مائده/۱۶)", d: "پیام آیه: پیروی از دستورات الهی و قرآن، انسان را به آرامش روانی، سلامت جسمی و امنیت اجتماعی می‌رساند."},
+        {a: "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى", t: "و در کارهای نیک و پرهیزکاری با یکدیگر همکاری کنید. (مائده/۲)", d: "پیام آیه: کارِ گروهی و تعاون در مسیر کارهای مثبت و خیر، یک دستور صریح قرآنی برای پیشرفت جامعه است."},
+        {a: "قَدْ أَفْلَحَ مَنْ زَكَّاهَا", t: "به یقین کسی که نفس خود را پاک کرد، رستگار شد. (شمس/۹)", d: "پیام آیه: موفقیت و پیروزی حقیقی، در تزکیه نفس، کنترل عادت‌های بد و پرورش خصلت‌های نیکوست."},
+        {a: "وَأَقِمِ الصَّلَاةَ لِذِكْرِي", t: "و نماز را برای یاد من بپادار. (طه/۱۴)", d: "پیام آیه: فلسفه اصلی نماز، زنده نگه‌داشتن یاد خدا در دل و جان است تا انسان از غفلت بیدار شود."},
+        {a: "هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ", t: "آیا کسانی که می‌دانند با کسانی که نمی‌دانند برابرند؟ (زمر/۹)", d: "پیام آیه: علم و دانایی، معیار اصلی برتری و انسان‌هاست. این آیه دعوت صریحی به یادگیری و خردورزی است."},
+        {a: "وَقُلْ رَبِّ زِدْنِي عِلْمًا", t: "و بگو: پروردگارا، علم مرا افزون کن. (طه/۱۱۴)", d: "پیام آیه: انسان هرگز نباید از یادگیری سیر شود. طلب علم و دانش باید دعای همیشگی ما باشد."},
+        {a: "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ", t: "همانا خداوند به عدالت و نیکی فرمان می‌دهد. (نحل/۹۰)", d: "پیام آیه: پایه‌های یک زندگی سالم و یک جامعه موفق، برقراری عدالت و انجام کارهای نیک در حق دیگران است."},
+        {a: "وَاصْبِرْ عَلَى مَا أَصَابَكَ", t: "و بر آنچه به تو می‌رسد شکیبا باش. (لقمان/۱۷)", d: "پیام آیه: در مسیر زندگی و رسیدن به اهداف، قطعاً مشکلات و آسیب‌هایی وجود دارد که تنها راه عبور از آن‌ها صبر است."},
+        {a: "فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ", t: "پس هنگامی که تصمیم گرفتی، بر خدا توکل کن. (آل عمران/۱۵۹)", d: "پیام آیه: پس از مشورت و برنامه‌ریزی، باید با اراده‌ای قوی و با تکیه بر خداوند، کار را آغاز کرد و دچار تردید نشد."},
+        {a: "نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ", t: "ما بهترین داستان‌ها را بر تو بازگو می‌کنیم. (یوسف/۳)", d: "پیام آیه: تاریخ و سرگذشت پیشینیان، بهترین درس و الگو برای زندگی امروز ماست."},
+        {a: "وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَ", t: "و در آنچه خدا به تو داده، سرای آخرت را بجوی. (قصص/۷۷)", d: "پیام آیه: از امکانات، استعدادها و زمانِ دنیا، باید برای ساختن آینده‌ای ابدی و باارزش استفاده کرد."},
+        {a: "وَلَا تَنْسَ نَصِيبَكَ مِنَ الدُّنْيَا", t: "و سهم خود را از دنیا فراموش مکن. (قصص/۷۷)", d: "پیام آیه: اسلام دین تعادل است. در کنار تلاش برای معنویت، باید به نیازهای طبیعی و سهم خود از زندگی دنیا نیز توجه داشت."},
+        {a: "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا", t: "کسانی که گفتند پروردگار ما خداست، سپس استقامت ورزیدند. (فصلت/۳۰)", d: "پیام آیه: ایمانِ تنها کافی نیست؛ ثبات قدم و پافشاری بر روی اصول و عادت‌های خوب، شرط رسیدن به رستگاری است."},
+        {a: "وَمَا أُوتِيتُمْ مِنَ الْعِلْمِ إِلَّا قَلِيلًا", t: "و از دانش به شما جز اندکی داده نشده است. (اسراء/۸۵)", d: "پیام آیه: انسان هرقدر هم که بداند، باز هم در برابر اقیانوس علم الهی ناچیز است؛ پس باید مغرور نشود و همواره در حال یادگیری باشد."},
+        {a: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ", t: "و هنگامی که بندگانم از من درباره من می‌پرسند، (بگو) من نزدیکم. (بقره/۱۸۶)", d: "پیام آیه: خداوند از هر کسی به ما نزدیک‌تر است. این آیه بالاترین حس آرامش و امنیت را به انسان منتقل می‌کند."},
+        {a: "أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ", t: "آیا در قرآن نمی‌اندیشند؟ (محمد/۲۴)", d: "پیام آیه: تلاوتِ صرفِ کتاب آسمانی کافی نیست؛ تفکر، تدبر و فهم عمیق معانی آن برای تحول در زندگی ضروری است."},
+        {a: "إِنَّ الصَّلَاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ", t: "همانا نماز (انسان را) از زشتی‌ها و گناهان بازمیدارد. (عنکبوت/۴۵)", d: "پیام آیه: نمازِ واقعی و باحضور قلب، قوی‌ترین عامل بازدارنده از عادت‌های بد و رفتارهای ناپسند است."},
+        {a: "سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ يُسْرًا", t: "خداوند به زودی پس از سختی، آسانی قرار می‌دهد. (طلاق/۷)", d: "پیام آیه: قانون خداوند این است که هیچ سختی و بن‌بستی دائمی نیست و همواره روزنه‌های امید باز خواهد شد."},
+        {a: "وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ", t: "و بگو عمل کنید، که به زودی خدا عمل شما را می‌بیند. (توبه/۱۰۵)", d: "پیام آیه: هیچ کار ما از دید خداوند پنهان نیست. این آیه، موتور محرکی برای انجام کارهای نیک و باکیفیت است."},
+        {a: "فَاسْتَبِقُوا الْخَيْرَاتِ", t: "پس در کارهای نیک بر یکدیگر پیشی بگیرید. (بقره/۱۴۸)", d: "پیام آیه: در انجام وظایف و ساختن عادت‌های مثبت، باید سرعت عمل داشت و با دیگران در خیر رساندن رقابت کرد."},
+        {a: "وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ", t: "سوگند به زمان، که انسان در زیان است. (عصر/۱-۲)", d: "پیام آیه: زمان، باارزش‌ترین سرمایه‌ای است که در حال آب شدن است. اگر آن را به اعمال صالح تبدیل نکنیم، ضرر کرده‌ایم."},
+        {a: "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ", t: "مگر کسانی که ایمان آورده و کارهای شایسته انجام داده‌اند. (عصر/۳)", d: "پیام آیه: تنها راه فرار از خسرانِ زمان، ترکیب ایمان درونی با عمل، اراده و کارهای مثبت بیرونی است."},
+        {a: "وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", t: "و یکدیگر را به حق و به صبر سفارش کردند. (عصر/۳)", d: "پیام آیه: انسان‌های موفق، نه تنها خودشان در مسیر حق و استقامت هستند، بلکه این عادت‌ها را به دیگران نیز توصیه می‌کنند."},
+        {a: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ", t: "همانا خداوند توبه‌کنندگان را دوست بدی‌ها دوست دارد. (بقره/۲۲۲)", d: "پیام آیه: شکستن عادت‌های بد و بازگشت به مسیر درست، همواره با استقبال و محبت خداوند همراه است."},
+        {a: "وَأَحْسِنُوا إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ", t: "و نیکی کنید که خداوند نیکوکاران را دوست دارد. (بقره/۱۹۵)", d: "پیام آیه: کارها را باید با بالاترین کیفیت و به بهترین شکل ممکن انجام داد، زیرا خدا زیبایی و نیکی را دوست دارد."},
+        {a: "وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ", t: "و از رحمت خدا ناامید نشوید. (یوسف/۸۷)", d: "پیام آیه: یأس و ناامیدی، بزرگترین مانع در برابر اراده و پیشرفت است. مؤمن هرگز از لطف خدا مأیوس نمی‌شود."},
+        {a: "إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ", t: "زیرا جز گروه کافران، کسی از رحمت خدا مأیوس نمی‌شود. (یوسف/۸۷)", d: "پیام آیه: ناامیدی از گشایش الهی، نشانه ضعف ایمان است. همیشه باید به آینده و قدرت خداوند امیدوار بود."},
+        {a: "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ", t: "پس هر کس هم‌وزن ذره‌ای کار خیر انجام دهد، آن را می‌بیند. (زلزال/۷)", d: "پیام آیه: حتی کوچکترین قدم‌ها و خرده‌عادت‌های مثبت ما، دارای اثر و پاداش هستند و در حسابرسی لحاظ می‌شوند."},
+        {a: "وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ", t: "و هر کس هم‌وزن ذره‌ای کار بد انجام دهد، آن را می‌بیند. (زلزال/۸)", d: "پیام آیه: انسان باید مراقب کوچکترین لغزش‌ها و عادت‌های منفی خود باشد، چرا که هیچ عملی محو نمی‌شود."},
+        {a: "يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا", t: "ای کسانی که ایمان آورده‌اید، صبر کنید و یکدیگر را به صبر وادارید. (آل عمران/۲۰۰)", d: "پیام آیه: در مسیر برنامه‌ها و چله‌های معنوی، هم باید خودمان مقاومت کنیم و هم به هم‌مسیرانمان روحیه بدهیم."},
+        {a: "وَرَابِطُوا وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ", t: "و مرزها را نگهبانی کنید و از خدا پروا کنید تا رستگار شوید. (آل عمران/۲۰۰)", d: "پیام آیه: آمادگی همیشگی و مراقبت از مرزهای عقیده و اخلاق، در کنار تقوا، کلید پیروزی نهایی است."},
+        {a: "وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ", t: "و زندگی دنیا جز مایه فریب نیست. (آل عمران/۱۸۵)", d: "پیام آیه: نباید اجازه دهیم زرق و برق‌ها و جاذبه‌های زودگذر دنیا، ما را از برنامه‌ریزی برای اهداف بزرگتر و ابدی بازدارند."},
+        {a: "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ", t: "هر جانداری طعم مرگ را می‌چشد. (آل عمران/۱۸۵)", d: "پیام آیه: یاد مرگ، بهترین کنترل‌کننده غرور و قوی‌ترین انگیزه برای استفاده بهینه از فرصت محدود عمر است."},
+        {a: "وَسَارِعُوا إِلَى مَغْفِرَةٍ مِنْ رَبِّكُمْ", t: "و به سوی آمرزشی از پروردگارتان بشتابید. (آل عمران/۱۳۳)", d: "پیام آیه: برای کارهای معنوی و جبران اشتباهات گذشته، باید سرعت عمل داشت و تأخیر نکرد."},
+        {a: "وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ", t: "و بهشتی که پهنای آن (به وسعت) آسمان‌ها و زمین است. (آل عمران/۱۳۳)", d: "پیام آیه: پاداش تلاش‌ها و استقامت در راه حق، چنان بزرگ و بی‌کران است که تمام سختی‌های مسیر را جبران می‌کند."},
+        {a: "أُعِدَّتْ لِلْمُتَّقِينَ", t: "که برای پرهیزکاران آماده شده است. (آل عمران/۱۳۳)", d: "پیام آیه: تقوا و کنترل نفس (خویشتن‌داری در برابر عادت‌های بد)، کلید ورود به رحمت بی‌کران الهی است."},
+        {a: "الَّذِينَ يُنْفِقُونَ فِي السَّرَّاءِ وَالضَّرَّاءِ", t: "همانان که در راحتی و سختی انفاق می‌کنند. (آل عمران/۱۳۴)", d: "پیام آیه: تداوم در کار خیر شرط است؛ انسان موفق کسی است که عادت‌های خوبش (مثل بخشش) را چه در خوشی و چه در سختی ترک نکند."},
+        {a: "وَالْكَاظِمِينَ الْغَيْظَ", t: "و خشم خود را فرو می‌برند. (آل عمران/۱۳۴)", d: "پیام آیه: کنترل هیجانات منفی و تسلط بر خشم، نشانه اراده قوی و یکی از مهمترین دستاوردهای تزکیه نفس است."},
+        {a: "وَالْعَافِينَ عَنِ النَّاسِ", t: "و از خطای مردم درمی‌گذرند. (آل عمران/۱۳۴)", d: "پیام آیه: بخشش دیگران، باعث آرامش روانی خود انسان می‌شود و انرژی ما را برای پرداختن به اهدافمان آزاد می‌کند."},
+        {a: "وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ", t: "و خدا نیکوکاران را دوست دارد. (آل عمران/۱۳۴)", d: "پیام آیه: بالاترین قله موفقیت، رسیدن به مقام احسان (انجام کارهای خوب فراتر از وظیفه) و کسب محبت الهی است."},
+        {a: "فَإِذَا فَرَغْتَ فَانْصَبْ", t: "پس هنگامی که از کاری فارغ شدی، به کار مهم دیگری پرداز. (انشراح/۷)", d: "پیام آیه: انسان مؤمن هیچ‌گاه بیکار نمی‌ماند. پس از پایان هر برنامه یا چله، باید هدف جدید و مفیدی را آغاز کرد."},
+        {a: "وَإِلَى رَبِّكَ فَارْغَبْ", t: "و تنها به سوی پروردگارت توجه کن. (انشراح/۸)", d: "پیام آیه: جهت‌گیری تمام تلاش‌ها، برنامه‌ها و عادت‌های ما باید به سوی رضایت خداوند و تقرب به او باشد."},
+        {a: "إِنَّا لَا نُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا", t: "همانا ما پاداش کسی را که کار نیکو کرده است ضایع نمی‌کنیم. (کهف/۳۰)", d: "پیام آیه: کیفیت انجام کارها (احسن عملا) بسیار مهم است. خداوند ضامن پاداش کارهای باکیفیت و با استقامت است."},
+        {a: "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا", t: "و کسانی که در راه ما بکوشند، به یقین راه‌های خود را به آنان می‌نمایانیم. (عنکبوت/۶۹)", d: "پیام آیه: تلاش و مجاهدت با نیت الهی، باعث می‌شود خداوند درهای بن‌بست را باز کند و مسیرهای جدیدی را نشان دهد."},
+        {a: "إِنَّ اللَّهَ يَرْزُقُ مَنْ يَشَاءُ بِغَيْرِ حِسَابٍ", t: "همانا خداوند به هر کس بخواهد، بی‌حساب روزی می‌دهد. (آل عمران/۳۷)", d: "پیام آیه: وقتی اراده و تلاش انسان با لطف خدا گره بخورد، نتایج به دست آمده فراتر از محاسبات مادی و فرمول‌های بشری خواهد بود."},
+        {a: "فَاسْتَبِقُوا الْخَيْرَاتِ", t: "پس در کارهای خیر از یکدیگر پیشی بگیرید. (مائده/۴۸)", d: "پیام آیه: سرعت عمل و پیشی گرفتن در کارهای خیر و عادت‌سازی، یک ارزش قرآنی است."}
+    ];
+
+    function getRobustUniqueItem(array, storageKey) {
+        if (!array || array.length === 0) return null;
+        let history = [];
+        try { history = JSON.parse(localStorage.getItem(storageKey)) || []; } catch(e){}
+        
+        let validHistory = history.filter(idx => idx >= 0 && idx < array.length);
+        
+        if (validHistory.length >= array.length) {
+            validHistory = []; 
+        }
+        
+        let availableIndexes = [];
+        for(let i=0; i<array.length; i++) {
+            if(!validHistory.includes(i)) availableIndexes.push(i);
+        }
+        
+        let randomIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+        validHistory.push(randomIndex);
+        localStorage.setItem(storageKey, JSON.stringify(validHistory));
+        return array[randomIndex];
+    }
+
+    let appState = { tasks: [], logs: {}, programs: { dated: [], free: [] } };
+    let currentTrackerOffset = 0; 
+    let currentProgMonthOffset = 0;
+    let editingTaskId = null;
+    let editingProgId = null;
+    let editingProgType = null;
+
+    function getPersianDateStr(d) {
+        const j = g2j(d.getFullYear(), d.getMonth()+1, d.getDate());
+        const mNames = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+        return j[2] + ' ' + mNames[j[1]-1] + ' ' + j[0];
+    }
+
+    // --- موتور درگ و دراپ ---
+    function makeListSortable(listId) {
+        const list = document.getElementById(listId);
+        if (!list) return;
+
+        let draggedItem = null;
+        let touchGhost = null;
+        let touchStartX = 0, touchStartY = 0;
+        let dragTimer = null;
+
+        list.addEventListener('dragstart', (e) => {
+            const target = e.target.closest('.draggable-card');
+            if(!target) return;
+            draggedItem = target;
+            setTimeout(() => target.classList.add('is-dragging'), 0);
+            e.dataTransfer.effectAllowed = 'move';
+        });
+        
+        list.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const target = e.target.closest('.draggable-card:not(.is-dragging)');
+            if (target && draggedItem) {
+                const rect = target.getBoundingClientRect();
+                const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+                list.insertBefore(draggedItem, next ? target.nextSibling : target);
+            }
+        });
+        
+        list.addEventListener('dragend', (e) => {
+            if(draggedItem) {
+                draggedItem.classList.remove('is-dragging');
+                draggedItem = null;
+                saveNewOrder(list);
+            }
+        });
+
+        list.addEventListener('touchstart', (e) => {
+            const target = e.target.closest('.draggable-card');
+            if (!target || e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'button' || e.target.closest('button') || e.target.closest('.tracker-card-header') || e.target.closest('summary')) return;
+
+            dragTimer = setTimeout(() => {
+                if (navigator.vibrate) navigator.vibrate(50);
+                draggedItem = target;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                
+                touchGhost = draggedItem.cloneNode(true);
+                touchGhost.id = 'drag-ghost';
+                touchGhost.style.width = `${draggedItem.offsetWidth}px`;
+                touchGhost.style.left = `${touchStartX - draggedItem.offsetWidth / 2}px`;
+                touchGhost.style.top = `${touchStartY - draggedItem.offsetHeight / 2}px`;
+                document.body.appendChild(touchGhost);
+                
+                draggedItem.classList.add('is-dragging');
+            }, 200); 
+        }, { passive: true });
+
+        list.addEventListener('touchmove', (e) => {
+            if (!touchGhost || !draggedItem) {
+                clearTimeout(dragTimer);
+                return;
+            }
+            const dx = Math.abs(e.touches[0].clientX - touchStartX);
+            const dy = Math.abs(e.touches[0].clientY - touchStartY);
+            if (dx > 10 || dy > 10) e.preventDefault(); 
+
+            const touchX = e.touches[0].clientX;
+            const touchY = e.touches[0].clientY;
+
+            touchGhost.style.left = `${touchX - touchGhost.offsetWidth / 2}px`;
+            touchGhost.style.top = `${touchY - touchGhost.offsetHeight / 2}px`;
+
+            touchGhost.style.display = 'none';
+            const elementUnderFinger = document.elementFromPoint(touchX, touchY);
+            touchGhost.style.display = 'flex';
+
+            if (elementUnderFinger) {
+                const target = elementUnderFinger.closest('.draggable-card:not(.is-dragging)');
+                if (target && target.parentNode === list) {
+                    const rect = target.getBoundingClientRect();
+                    const next = (touchY - rect.top) / (rect.bottom - rect.top) > 0.5;
+                    list.insertBefore(draggedItem, next ? target.nextSibling : target);
+                }
+            }
+        }, { passive: false });
+
+        const endDrag = () => {
+            clearTimeout(dragTimer);
+            if (touchGhost && draggedItem) {
+                draggedItem.classList.remove('is-dragging');
+                touchGhost.remove();
+                saveNewOrder(list);
+                draggedItem = null;
+                touchGhost = null;
+            }
+        };
+        list.addEventListener('touchend', endDrag);
+        list.addEventListener('touchcancel', endDrag);
+    }
+
+    function saveNewOrder(list) {
+        const newOrderIds = [...list.querySelectorAll('.draggable-card')].map(item => item.dataset.id);
+        const newTasks = [];
+        newOrderIds.forEach(id => {
+            const task = appState.tasks.find(t => t.id === id);
+            if(task) newTasks.push(task);
+        });
+        if(newTasks.length === appState.tasks.length && newTasks.length > 0) {
+            appState.tasks = newTasks;
+            saveData();
+            updateUI(); 
+        }
+    }
+
+    // تقویم شمسی
+    function j2g(jy, jm, jd) {
+        let gy = (jy <= 979) ? 621 : 1600; jy -= (jy <= 979) ? 0 : 979;
+        let days = (365 * jy) + parseInt(jy / 33) * 8 + parseInt((jy % 33 + 3) / 4) + 78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+        gy += 400 * parseInt(days / 146097); days %= 146097;
+        if (days > 36524) { gy += 100 * parseInt(--days / 36524); days %= 36524; if (days >= 365) days++; }
+        gy += 4 * parseInt(days / 1461); days %= 1461; gy += parseInt((days - 1) / 365); if (days > 365) days = (days - 1) % 365;
+        let gd = days + 1; let sal_a = [0, 31, ((gy % 4 == 0 && gy % 100 != 0) || (gy % 400 == 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let gm = 0;
+        for (let i = 0; i <= 13; i++) { let v = sal_a[i]; if (gd <= v) { gm = i; break; } gd -= v; } return [gy, gm, gd];
+    }
+    function g2j(gy, gm, gd) {
+        let g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]; let jy = (gy <= 1600) ? 0 : 979; gy -= (gy <= 1600) ? 621 : 1600; let gy2 = (gm > 2) ? (gy + 1) : gy;
+        let days = (365 * gy) + parseInt((gy2 + 3) / 4) - parseInt((gy2 + 99) / 100) + parseInt((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+        jy += 33 * parseInt(days / 12053); days %= 12053; jy += 4 * parseInt(days / 1461); days %= 1461; jy += parseInt((days - 1) / 365); if (days > 365) days = (days - 1) % 365;
+        let jm = (days < 186) ? 1 + parseInt(days / 31) : 7 + parseInt((days - 186) / 30); let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30)); return [jy, jm, jd];
+    }
+
+    function initJalaliPicker() {
+        let sd = document.getElementById('task-jd'); let sy = document.getElementById('task-jy');
+        let psd = document.getElementById('prog-jd'); let psy = document.getElementById('prog-jy');
+        sd.innerHTML = ''; sy.innerHTML = '';
+        if(psd) { psd.innerHTML = ''; psy.innerHTML = ''; }
+        for(let i=1; i<=31; i++) {
+            let opt = `<option value="${i}">${i}</option>`;
+            sd.innerHTML += opt;
+            if(psd) psd.innerHTML += opt;
+        }
+        let now = new Date(); let currentJ = g2j(now.getFullYear(), now.getMonth()+1, now.getDate());
+        for(let i=1390; i<=1410; i++) {
+            let opt = `<option value="${i}" ${i === currentJ[0] ? 'selected' : ''}>${i}</option>`;
+            sy.innerHTML += opt;
+            if(psy) psy.innerHTML += opt;
+        }
+        document.getElementById('task-jd').value = currentJ[2]; document.getElementById('task-jm').value = currentJ[1];
+        if(psd) { psd.value = currentJ[2]; document.getElementById('prog-jm').value = currentJ[1]; }
+    }
+
+    function getDateString(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0'); }
+
+    function loadData() { 
+        try {
+            const saved = localStorage.getItem('chelleh_data_v4'); 
+            if (saved) { 
+                appState = JSON.parse(saved); 
+                if (!appState.programs) appState.programs = { dated: [], free: [] };
+            } 
+        } catch(e) { console.error("Error loading data"); }
+    }
+    function saveData() { localStorage.setItem('chelleh_data_v4', JSON.stringify(appState)); updateUI(); updateProgramsUI(); }
+
+    function applyThemeSettings() {
+        const savedSize = localStorage.getItem('chelleh_font_size') || '14px';
+        document.documentElement.style.fontSize = savedSize;
+        const selSize = document.getElementById('app-font-size-select'); if(selSize) selSize.value = savedSize;
+
+        const savedTheme = localStorage.getItem('chelleh_theme') || 'light';
+        document.body.classList.toggle('dark-mode', savedTheme === 'dark');
+        const selTheme = document.getElementById('dark-mode-select'); if(selTheme) selTheme.value = savedTheme;
+    }
+    
+    function changeAppFontSize() {
+        const size = document.getElementById('app-font-size-select').value;
+        document.documentElement.style.fontSize = size; localStorage.setItem('chelleh_font_size', size);
+    }
+
+    function toggleDarkMode() {
+        const isDark = document.getElementById('dark-mode-select').value === 'dark';
+        document.body.classList.toggle('dark-mode', isDark);
+        localStorage.setItem('chelleh_theme', isDark ? 'dark' : 'light');
+    }
+
+    function initSecurity() {
+        const savedPin = localStorage.getItem('chelleh_pin');
+        document.getElementById('pin-container').classList.toggle('hidden', !savedPin);
+        document.getElementById('enter-text').innerText = savedPin ? "رمز را وارد کنید" : "بسم الله بگو و وارد برنامه شو";
+    }
+
+    function enterApp() {
+        const savedPin = localStorage.getItem('chelleh_pin');
+        if (savedPin && document.getElementById('login-pin-input').value !== savedPin) { showMsg("خطا", "رمز عبور اشتباه است!", "icon-warning", "color:var(--text-emergency)"); return; }
+        document.getElementById('welcome-overlay').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('welcome-overlay').classList.add('hidden');
+            switchTab('tracker', document.querySelectorAll('.nav-item')[2]);
+        }, 600);
+    }
+
+    function openPinSetup() {
+        showCustomMsg("تعیین رمز عبور", "لطفاً یک رمز ۴ رقمی وارد کنید.", "icon-lock", "color:var(--text-teal-bold)", `
+            <input type="number" id="setup-pin-input" pattern="[0-9]*" inputmode="numeric" maxlength="4" style="width:100%; text-align:center; letter-spacing:1em; font-size:1.5rem; font-weight:900; margin-bottom:1.5rem; border-radius: 24px;">
+            <div style="display:flex; gap:0.75rem;">
+                <button onclick="closeMsgBox()" style="flex:1; background:var(--bg-input); color:var(--text-main); border-radius:24px; padding:1.25rem; font-weight:700; cursor:pointer;">انصراف</button>
+                <button onclick="saveNewPin()" class="btn-primary" style="flex:1;">ثبت رمز</button>
+            </div>
+        `);
+    }
+    function saveNewPin() {
+        const val = document.getElementById('setup-pin-input').value;
+        if(val.length === 4 && !isNaN(val)) { localStorage.setItem('chelleh_pin', val); closeMsgBox(); initSecurity(); showMsg("موفق", "رمز ثبت شد.", "icon-check", "color:var(--text-teal)"); }
+        else showMsg("خطا", "دقیقاً ۴ رقم وارد کنید.", "icon-warning", "color:var(--text-special)");
+    }
+    function removePin() {
+        if(!localStorage.getItem('chelleh_pin')) { showMsg("توجه", "رمزی تنظیم نشده است.", "icon-info", "color:#3b82f6"); return; }
+        showCustomMsg("حذف رمز", "آیا از حذف رمز عبور اطمینان دارید؟", "icon-trash", "color:#ef4444", `
+            <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                <button onclick="closeMsgBox()" style="flex:1; background:var(--bg-input); color:var(--text-main); padding:1.25rem; border-radius:24px; font-weight:700; cursor:pointer;">انصراف</button>
+                <button onclick="localStorage.removeItem('chelleh_pin'); closeMsgBox(); initSecurity(); showMsg('موفق', 'رمز حذف شد.', 'icon-check', 'color:var(--text-teal)');" style="flex:1; background:#ef4444; color:white; padding:1.25rem; border-radius:24px; font-weight:700; border:none; cursor:pointer;">بله، حذف کن</button>
+            </div>
+        `);
+    }
+
+    function showCustomMsg(title, desc, icon, colorStyle, customHtml) {
+        document.getElementById('msg-box-content').innerHTML = `<div style="font-size:3.5rem; margin-bottom:1rem; ${colorStyle}"><svg style="width:3.5rem;height:3.5rem;margin:0 auto;"><use href="#${icon}"></use></svg></div><h3 style="font-size:1.25rem; font-weight:900; margin-bottom:0.5rem;">${title}</h3><p style="color:var(--text-muted); font-size:0.85em; margin-bottom:1.5rem; line-height:1.6;">${desc}</p>${customHtml}`;
+        document.getElementById('msg-box').classList.add('show');
+    }
+    function showMsg(title, desc, icon="icon-info", colorStyle="color:var(--text-teal)") {
+        showCustomMsg(title, desc, icon, colorStyle, `<button onclick="closeMsgBox()" class="btn-primary">متوجه شدم</button>`);
+    }
+    function closeMsgBox() { document.getElementById('msg-box').classList.remove('show'); }
+
+    function fixPersianText(text) {
+        if(!text) return text;
+        try { return decodeURIComponent(escape(text)); } catch(e) { return text; }
+    }
+
+    // --- سیستم بکاپ فوق فشرده ---
+    function copyBackupText() {
+        try {
+            const pTasks = appState.tasks.map(t => {
+                let bd = t.biteDefs || {};
+                return [t.id.replace('tk_', ''), t.name, t.startDate, bd.small||'', bd.special||'', bd.emergency||''];
+            });
+            const pLogs = [];
+            const tIds = appState.tasks.map(t => t.id);
+            for(let d in appState.logs) {
+                let e = [];
+                for(let t in appState.logs[d]) {
+                    let idx = tIds.indexOf(t);
+                    if(idx > -1) {
+                        let v = appState.logs[d][t];
+                        e.push([idx, v==='perfect'?4:v==='small'?1:v==='special'?2:3]);
+                    }
+                }
+                if(e.length) pLogs.push([d, e]);
+            }
+            const pProgs = [
+                appState.programs.dated.map(p => [p.id.replace('pg_',''), p.title, p.date, p.done?1:0, p.desc||'', p.recurrence||'none', p.subtasks||[], p.completions||{}]),
+                appState.programs.free.map(p => [p.id.replace('pf_',''), p.title, p.done?1:0, p.desc||'', p.subtasks||[], p.doneSubtasks||[]])
+            ];
+            const packed = JSON.stringify([7, pTasks, pLogs, localStorage.getItem('chelleh_pin') || "", pProgs]);
+            const txt = btoa(unescape(encodeURIComponent(packed)));
+            
+            let t = document.createElement("textarea"); t.value = txt; t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            showMsg("کپی شد", "متن بکاپ در حافظه کپی شد.", "icon-copy", "color:#3b82f6");
+        } catch(e) { showMsg("خطا", "لطفاً به صورت دستی کپی کنید.", "icon-warning", "color:var(--text-emergency)"); }
+    }
+
+    function pasteBackupText() {
+        showCustomMsg("بازیابی اطلاعات", "متن بکاپ را در کادر زیر قرار دهید:", "icon-paste", "color:#3b82f6", `
+            <textarea id="bp-area" style="width:100%; height:6rem; margin-bottom:1.25rem; font-size:0.7em; outline:none; border-radius:24px; box-sizing:border-box;" dir="ltr"></textarea>
+            <div style="display:flex; gap:0.75rem;">
+                <button onclick="closeMsgBox()" style="flex:1; background:var(--bg-input); border-radius:24px; padding:1.25rem; font-weight:700; cursor:pointer;">انصراف</button>
+                <button onclick="execRestore()" style="flex:1; background:#3b82f6; color:white; border-radius:24px; padding:1.25rem; font-weight:700; border:none; cursor:pointer;">بازیابی</button>
+            </div>
+        `);
+    }
+
+    function execRestore() {
+        try {
+            let val = document.getElementById('bp-area').value.trim();
+            if(!val) return;
+            let decoded = "";
+            try { decoded = decodeURIComponent(escape(atob(val))); } catch(e) { try { decoded = decodeURIComponent(atob(val)); } catch(e2) { decoded = atob(val); } }
+            
+            let imp = JSON.parse(decoded);
+            let targetState = null;
+            let targetPin = null;
+
+            if (Array.isArray(imp) && imp[0] === 7) {
+                targetState = { tasks: [], logs: {}, programs: { dated: [], free: [] } };
+                let [ver, pTasks, pLogs, pin, pProgs] = imp;
+                targetPin = pin || null;
+                pTasks.forEach(t => {
+                    targetState.tasks.push({
+                        id: (t[0].startsWith('tk_') || t[0].startsWith('task_')) ? t[0] : 'tk_' + t[0],
+                        name: fixPersianText(t[1]),
+                        startDate: t[2],
+                        biteDefs: { small: fixPersianText(t[3]), special: fixPersianText(t[4]), emergency: fixPersianText(t[5]) }
+                    });
+                });
+                pLogs.forEach(l => {
+                    let date = l[0];
+                    targetState.logs[date] = {};
+                    l[1].forEach(dl => {
+                        let tId = targetState.tasks[dl[0]].id;
+                        let v = dl[1] === 4 ? 'perfect' : dl[1] === 1 ? 'small' : dl[1] === 2 ? 'special' : 'emergency';
+                        targetState.logs[date][tId] = v;
+                    });
+                });
+                if(pProgs && pProgs.length === 2) {
+                    pProgs[0].forEach(p => targetState.programs.dated.push({ id: 'pg_'+p[0], title: fixPersianText(p[1]), date: p[2], done: p[3]===1, desc: p[4]?fixPersianText(p[4]):'', recurrence: p[5]||'none', subtasks: (p[6]||[]).map(fixPersianText), completions: p[7]||{} }));
+                    pProgs[1].forEach(p => targetState.programs.free.push({ id: 'pf_'+p[0], title: fixPersianText(p[1]), done: p[2]===1, desc: p[3]?fixPersianText(p[3]):'', subtasks: (p[4]||[]).map(fixPersianText), doneSubtasks: p[5]||[] }));
+                }
+            } else {
+                targetState = imp.state || imp.appState; 
+                targetPin = imp.pin;
+                if(!targetState.programs) targetState.programs = { dated: [], free: [] };
+                if(targetState && targetState.tasks) {
+                    targetState.tasks.forEach(t => {
+                        t.name = fixPersianText(t.name);
+                        if(t.biteDefs) {
+                            t.biteDefs.small = fixPersianText(t.biteDefs.small);
+                            t.biteDefs.special = fixPersianText(t.biteDefs.special);
+                            t.biteDefs.emergency = fixPersianText(t.biteDefs.emergency);
+                        }
+                    });
+                }
+            }
+            
+            if(targetState) { 
+                appState = targetState; saveData(); 
+                if(targetPin) localStorage.setItem('chelleh_pin', targetPin); else localStorage.removeItem('chelleh_pin'); 
+                initSecurity(); closeMsgBox(); updateUI(); 
+                switchTab('tracker', document.querySelectorAll('.nav-item')[2]);
+                showMsg("موفق", "بازگردانی با موفقیت انجام شد.", "icon-check", "color:var(--text-teal)"); 
+            } else { showMsg("خطا", "متن معتبر نیست.", "icon-xmark", "color:#ef4444"); }
+        } catch(e) { showMsg("خطا", "متن وارد شده نامعتبر است.", "icon-xmark", "color:#ef4444"); }
+    }
+
+    function switchTab(id, el) {
+        document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active')); if(el) el.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active')); document.getElementById('tab-'+id).classList.add('active');
+        if(id === 'tracker') { currentTrackerOffset = 0; updateTrackerUI(); } 
+        else if (id === 'programs') { currentProgMonthOffset = 0; updateProgramsUI(); } 
+        else updateUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleProgHasDate() {
+        const hasDate = document.getElementById('new-prog-has-date').checked;
+        const section = document.getElementById('prog-date-section');
+        if(hasDate) {
+            section.style.display = 'flex';
+            section.style.animation = 'slideDown 0.3s ease';
+        } else {
+            section.style.display = 'none';
+        }
+    }
+
+    let tempProgSubtasks = [];
+    function addTempSubtask() {
+        const val = document.getElementById('new-prog-subtask').value.trim();
+        if(val) {
+            tempProgSubtasks.push(val);
+            document.getElementById('new-prog-subtask').value = '';
+            renderTempSubtasks();
+        }
+    }
+    function renderTempSubtasks() {
+        const list = document.getElementById('new-prog-subtasks-list');
+        list.innerHTML = tempProgSubtasks.map((st, i) => `<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:0.6rem 0.85rem; border-radius:12px; font-size:0.9em; font-weight:700; margin-bottom:0.4rem; border:1px solid rgba(13,148,136,0.1);"><span>${st}</span><button onclick="tempProgSubtasks.splice(${i},1); renderTempSubtasks();" style="color:#ef4444;"><svg style="width:1.1rem;height:1.1rem;"><use href="#icon-trash"></use></svg></button></div>`).join('');
+    }
+
+    function toggleProgDateInput() { 
+        const el = document.getElementById('new-prog-date-custom');
+        if(el) el.style.display = document.getElementById('new-prog-date-type').value === 'custom' ? 'flex' : 'none'; 
+    }
+
+    function editProgram(type, id) {
+        const list = type === 'dated' ? appState.programs.dated : appState.programs.free;
+        const p = list.find(x => x.id === id);
+        if(!p) return;
+        
+        editingProgId = id;
+        editingProgType = type;
+        
+        document.getElementById('new-prog-title').value = p.title || '';
+        document.getElementById('new-prog-desc').value = p.desc || '';
+        tempProgSubtasks = [...(p.subtasks || [])];
+        renderTempSubtasks();
+        
+        const hasDateCb = document.getElementById('new-prog-has-date');
+        const dateSection = document.getElementById('prog-date-section');
+        
+        if (type === 'dated') {
+            hasDateCb.checked = true;
+            dateSection.style.display = 'flex';
+            
+            document.getElementById('new-prog-recurrence').value = p.recurrence || 'none';
+            
+            document.getElementById('new-prog-date-type').value = 'custom';
+            document.getElementById('new-prog-date-custom').style.display = 'flex';
+            
+            const g = new Date(p.date);
+            const j = g2j(g.getFullYear(), g.getMonth()+1, g.getDate());
+            document.getElementById('prog-jd').value = j[2];
+            document.getElementById('prog-jm').value = j[1];
+            document.getElementById('prog-jy').value = j[0];
+        } else {
+            hasDateCb.checked = false;
+            dateSection.style.display = 'none';
+            document.getElementById('new-prog-date-type').value = 'today';
+            document.getElementById('new-prog-recurrence').value = 'none';
+            document.getElementById('new-prog-date-custom').style.display = 'none';
+        }
+        
+        document.getElementById('prog-form-container').open = true;
+        document.getElementById('btn-add-prog').innerText = "ذخیره تغییرات";
+        document.getElementById('btn-cancel-prog').classList.remove('hidden');
+        document.getElementById('btn-delete-prog').classList.remove('hidden');
+        document.getElementById('prog-form-title').innerText = "ویرایش کار";
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelProgEdit() {
+        editingProgId = null;
+        editingProgType = null;
+        document.getElementById('new-prog-title').value = '';
+        document.getElementById('new-prog-desc').value = '';
+        document.getElementById('new-prog-has-date').checked = false;
+        tempProgSubtasks = []; renderTempSubtasks();
+        toggleProgHasDate();
+        document.getElementById('new-prog-date-type').value = 'today';
+        document.getElementById('new-prog-recurrence').value = 'none';
+        toggleProgDateInput();
+        
+        document.getElementById('btn-add-prog').innerText = "ثبت کار";
+        document.getElementById('btn-cancel-prog').classList.add('hidden');
+        document.getElementById('btn-delete-prog').classList.add('hidden');
+        document.getElementById('prog-form-title').innerText = "افزودن کار جدید";
+        document.getElementById('prog-form-container').open = false;
+    }
+
+    window.deleteEditedProgram = function() {
+        if(!editingProgId) return;
+        deleteProgram(editingProgType, editingProgId);
+    };
+
+    function addUnifiedProgram() {
+        const title = document.getElementById('new-prog-title').value.trim();
+        const desc = document.getElementById('new-prog-desc').value.trim();
+        const hasDate = document.getElementById('new-prog-has-date').checked;
+        const rec = document.getElementById('new-prog-recurrence').value;
+        
+        if(!title) {
+            showMsg("توجه", "لطفاً عنوان کار را وارد کنید.", "icon-warning", "color:#ef4444");
+            return;
+        }
+
+        let pDateStr = null;
+        if(hasDate) {
+            let pDate = new Date(); pDate.setHours(0,0,0,0);
+            const type = document.getElementById('new-prog-date-type').value;
+            if(type === 'tomorrow') pDate.setDate(pDate.getDate() + 1);
+            else if(type === 'custom') {
+                const g = j2g(parseInt(document.getElementById('prog-jy').value), parseInt(document.getElementById('prog-jm').value), parseInt(document.getElementById('prog-jd').value));
+                pDate = new Date(g[0], g[1]-1, g[2], 0,0,0,0);
+            }
+            pDateStr = getDateString(pDate);
+        }
+
+        if (editingProgId) {
+            if (editingProgType === 'dated') {
+                appState.programs.dated = appState.programs.dated.filter(x => x.id !== editingProgId);
+            } else {
+                appState.programs.free = appState.programs.free.filter(x => x.id !== editingProgId);
+            }
+            
+            if (hasDate) {
+                appState.programs.dated.push({ id: editingProgId, title: title, desc: desc, date: pDateStr, recurrence: rec, subtasks: [...tempProgSubtasks], completions: {} });
+            } else {
+                appState.programs.free.push({ id: editingProgId, title: title, desc: desc, done: false, subtasks: [...tempProgSubtasks], doneSubtasks: [] });
+            }
+            
+            cancelProgEdit();
+        } else {
+            if(hasDate) {
+                appState.programs.dated.push({ id: 'pg_' + Date.now(), title: title, desc: desc, date: pDateStr, recurrence: rec, subtasks: [...tempProgSubtasks], completions: {} });
+            } else {
+                appState.programs.free.push({ id: 'pf_' + Date.now(), title: title, desc: desc, done: false, subtasks: [...tempProgSubtasks], doneSubtasks: [] });
+            }
+            
+            document.getElementById('new-prog-title').value = '';
+            document.getElementById('new-prog-desc').value = '';
+            document.getElementById('new-prog-has-date').checked = false;
+            tempProgSubtasks = []; renderTempSubtasks();
+            toggleProgHasDate();
+            document.getElementById('new-prog-date-type').value = 'today';
+            document.getElementById('new-prog-recurrence').value = 'none';
+            toggleProgDateInput();
+        }
+        
+        saveData();
+    }
+
+    function changeProgMonth(offset) {
+        currentProgMonthOffset += offset;
+        updateProgramsUI();
+    }
+
+    // نگهداری وضعیت باز/بسته بودن کشوی زیرمجموعه‌ها و ترتیب فعلی لیست کارها
+    let expandedProgCards = new Set();
+    let currentProgLists = { free: [], dated: [], done: [], monthKey: '' };
+
+    function toggleProgSubtasksView(cardKey, isOpen) {
+        if (isOpen) expandedProgCards.add(cardKey);
+        else expandedProgCards.delete(cardKey);
+    }
+
+    // جابه‌جایی کارها به بالا یا پایین در لیست مربوطه
+    function moveProgram(listGroup, moveKey, dir) {
+        const listKeys = currentProgLists[listGroup];
+        if (!listKeys || listKeys.length < 2) return;
+        const idx = listKeys.indexOf(moveKey);
+        const targetIdx = idx + dir;
+        if (idx === -1 || targetIdx < 0 || targetIdx >= listKeys.length) return;
+
+        if (listGroup === 'free') {
+            const otherKey = listKeys[targetIdx];
+            const idxA = appState.programs.free.findIndex(x => x.id === moveKey);
+            const idxB = appState.programs.free.findIndex(x => x.id === otherKey);
+            if (idxA > -1 && idxB > -1) {
+                const temp = appState.programs.free[idxA];
+                appState.programs.free[idxA] = appState.programs.free[idxB];
+                appState.programs.free[idxB] = temp;
+            }
+        } else if (listGroup === 'dated') {
+            const newOrder = [...listKeys];
+            const temp = newOrder[idx];
+            newOrder[idx] = newOrder[targetIdx];
+            newOrder[targetIdx] = temp;
+            if (!appState.programs.datedOrders) appState.programs.datedOrders = {};
+            appState.programs.datedOrders[currentProgLists.monthKey] = newOrder;
+        } else if (listGroup === 'done') {
+            const newOrder = [...listKeys];
+            const temp = newOrder[idx];
+            newOrder[idx] = newOrder[targetIdx];
+            newOrder[targetIdx] = temp;
+            if (!appState.programs.doneOrders) appState.programs.doneOrders = {};
+            appState.programs.doneOrders[currentProgLists.monthKey] = newOrder;
+        }
+
+        playTickSound();
+        saveData();
+    }
+
+    function toggleProgram(type, id, dateStr, subtaskId) {
+        const list = type === 'dated' ? appState.programs.dated : appState.programs.free;
+        const item = list.find(x => x.id === id);
+        if(!item) return;
+
+        if (type === 'dated') {
+            if (!item.completions) item.completions = {};
+            if (!item.completions[dateStr]) item.completions[dateStr] = { done: false, subtasks: [] };
+            
+            if (subtaskId !== undefined && subtaskId !== null) {
+                let idx = item.completions[dateStr].subtasks.indexOf(subtaskId);
+                if (idx > -1) {
+                    item.completions[dateStr].subtasks.splice(idx, 1);
+                } else {
+                    item.completions[dateStr].subtasks.push(subtaskId);
+                    // اگر همه زیرمجموعه‌ها تیک خورد، کار اصلی نیز خودکار تیک بخورد
+                    if (item.subtasks && item.subtasks.length > 0 && item.subtasks.every((_, i) => item.completions[dateStr].subtasks.includes(i))) {
+                        item.completions[dateStr].done = true;
+                        expandedProgCards.delete(`dated_${id}_${dateStr}`);
+                    }
+                }
+            } else {
+                item.completions[dateStr].done = !item.completions[dateStr].done;
+            }
+        } else {
+            if (subtaskId !== undefined && subtaskId !== null) {
+                if (!item.doneSubtasks) item.doneSubtasks = [];
+                let idx = item.doneSubtasks.indexOf(subtaskId);
+                if (idx > -1) {
+                    item.doneSubtasks.splice(idx, 1);
+                } else {
+                    item.doneSubtasks.push(subtaskId);
+                    // اگر همه زیرمجموعه‌ها تیک خورد، کار اصلی نیز خودکار تیک بخورد
+                    if (item.subtasks && item.subtasks.length > 0 && item.subtasks.every((_, i) => item.doneSubtasks.includes(i))) {
+                        item.done = true;
+                        expandedProgCards.delete(`free_${id}`);
+                    }
+                }
+            } else {
+                item.done = !item.done;
+            }
+        }
+        playTickSound(); saveData();
+    }
+
+    function deleteProgram(type, id) {
+        showCustomMsg("حذف کار", "آیا از حذف این کار اطمینان دارید؟", "icon-trash", "color:#ef4444", `
+            <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                <button onclick="closeMsgBox()" style="flex:1; background:var(--bg-input); padding:1.25rem; border-radius:24px; font-weight:700; cursor:pointer;">انصراف</button>
+                <button onclick="if('${type}' === 'dated') appState.programs.dated = appState.programs.dated.filter(x => x.id !== '${id}'); else appState.programs.free = appState.programs.free.filter(x => x.id !== '${id}'); saveData(); closeMsgBox(); cancelProgEdit();" style="flex:1; background:#ef4444; color:white; padding:1.25rem; border-radius:24px; font-weight:700; border:none; cursor:pointer;">حذف کن</button>
+            </div>
+        `);
+    }
+
+    function generateProgramCard(p, isDated, isPast, isToday, badgeText, badgeStyle, listGroup, moveKey, isFirst, isLast) {
+        let isDone = isDated ? (p.instanceDone !== undefined ? p.instanceDone : p.done) : p.done;
+        let typeStr = isDated ? 'dated' : 'free';
+        let dateArg = isDated ? `'${p.instanceDate || p.date}'` : 'null';
+        let cardKey = isDated ? `dated_${p.id}_${p.instanceDate || p.date}` : `free_${p.id}`;
+        
+        let descHtml = p.desc ? `<div style="font-size:0.85em; color:var(--text-muted); margin-top:0.5rem; font-weight:500; line-height:1.6; opacity:${isDone?0.7:1};">${p.desc.replace(/\n/g, '<br>')}</div>` : '';
+        let badgeHtml = isDated ? `<div style="font-size:0.75em; padding:0.25rem 0.75rem; border-radius:12px; display:inline-block; margin-top:0.6rem; font-weight:900; ${badgeStyle}">${badgeText}</div>` : '';
+        
+        if (isDated && p.recurrence && p.recurrence !== 'none') {
+            let recText = p.recurrence === 'daily' ? 'هر روز' : p.recurrence === 'weekly' ? 'هر هفته' : 'هر ماه';
+            badgeHtml += `<div style="font-size:0.75em; padding:0.25rem 0.75rem; border-radius:12px; display:inline-block; margin-top:0.6rem; margin-right:0.5rem; font-weight:900; background:rgba(59, 130, 246, 0.1); color:#3b82f6;"><svg style="width:10px;height:10px;margin-left:4px;display:inline-block;"><use href="#icon-sync"></use></svg>${recText}</div>`;
+        }
+
+        // نمایش کشویی زیرمجموعه‌ها (بسته به صورت پیش‌فرض)
+        let subtasksHtml = '';
+        if (p.subtasks && p.subtasks.length > 0) {
+            let doneList = isDated ? (p.instanceDoneSubtasks || []) : (p.doneSubtasks || []);
+            let doneCount = p.subtasks.filter((_, idx) => doneList.includes(idx)).length;
+            let isOpen = expandedProgCards.has(cardKey);
+
+            subtasksHtml = `<details ${isOpen ? 'open' : ''} ontoggle="toggleProgSubtasksView('${cardKey}', this.open)" style="margin-top:0.7rem;">
+                <summary style="display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer; font-size:0.8em; font-weight:900; color:var(--text-teal-bold); background:rgba(13,148,136,0.08); padding:0.3rem 0.7rem; border-radius:12px; user-select:none;">
+                    <span>زیردسته‌ها (${doneCount} از ${p.subtasks.length})</span>
+                    <svg class="details-arrow" style="width:0.85rem; height:0.85rem; transition:transform 0.3s;"><use href="#icon-chevron-left"></use></svg>
+                </summary>
+                <div class="settings-content" style="margin-top:0.7rem; display:flex; flex-direction:column; gap:0.6rem; border-top:1px dashed var(--nav-border); padding-top:0.75rem;">`;
+            p.subtasks.forEach((st, idx) => {
+                let stDone = doneList.includes(idx);
+                subtasksHtml += `<div style="display:flex; align-items:center; gap:0.6rem; font-size:0.9em; font-weight:700; color:var(--text-main); cursor:pointer;" onclick="toggleProgram('${typeStr}', '${p.id}', ${dateArg}, ${idx}); event.stopPropagation();">
+                    <div style="width:1.25rem; height:1.25rem; border-radius:6px; border:2px solid ${stDone?'var(--text-teal)':'var(--text-muted)'}; background:${stDone?'var(--text-teal)':'transparent'}; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.2s; box-shadow:${stDone?'0 2px 5px rgba(13,148,136,0.3)':'none'};">
+                        ${stDone ? '<svg style="width:0.85rem;height:0.85rem;color:white;"><use href="#icon-check"></use></svg>' : ''}
+                    </div>
+                    <span style="text-decoration:${stDone?'line-through':'none'}; opacity:${stDone?0.5:1}; transition:all 0.2s;">${st}</span>
+                </div>`;
+            });
+            subtasksHtml += '</div></details>';
+        }
+        
+        return `<div style="display:flex; gap:0.85rem; background:${isDone ? 'var(--bg-input)' : 'var(--bg-card)'}; border:1.5px solid ${isPast&&!isDone?'rgba(239,68,68,0.4)':isToday&&!isDone?'rgba(16,185,129,0.4)':'var(--nav-border)'}; padding:1rem; border-radius:24px; opacity:${isDone?0.75:1}; transition:all 0.3s; box-shadow:${isDone?'none':'0 8px 25px rgba(0,0,0,0.03)'}; align-items:flex-start; position:relative;">
+            <div onclick="toggleProgram('${typeStr}', '${p.id}', ${dateArg}, null)" style="width:2rem; height:2rem; border-radius:12px; border:2.5px solid ${isDone?'var(--text-teal)':'var(--text-muted)'}; background:${isDone?'var(--text-teal)':'transparent'}; display:flex; align-items:center; justify-content:center; cursor:pointer; margin-top:0.1rem; flex-shrink:0; transition:all 0.3s; box-shadow:${isDone?'0 4px 10px rgba(13,148,136,0.2)':'none'};">
+                ${isDone ? '<svg style="width:1.3rem;height:1.3rem;color:white;"><use href="#icon-check"></use></svg>' : ''}
+            </div>
+            <div style="flex:1; overflow:hidden;">
+                <div style="font-weight:900; font-size:1.1em; color:var(--text-main); text-decoration:${isDone?'line-through':'none'}; line-height:1.5; transition:all 0.2s;">${p.title}</div>
+                ${descHtml}
+                ${subtasksHtml}
+                ${badgeHtml}
+            </div>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+                <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                    <button onclick="moveProgram('${listGroup}', '${moveKey}', -1); event.stopPropagation();" style="background:var(--bg-input); color:var(--text-muted); padding:0.35rem; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; ${isFirst ? 'opacity:0.3; pointer-events:none;' : ''}" aria-label="بالا"><svg style="width:0.85rem;height:0.85rem;"><use href="#icon-chevron-up"></use></svg></button>
+                    <button onclick="moveProgram('${listGroup}', '${moveKey}', 1); event.stopPropagation();" style="background:var(--bg-input); color:var(--text-muted); padding:0.35rem; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; ${isLast ? 'opacity:0.3; pointer-events:none;' : ''}" aria-label="پایین"><svg style="width:0.85rem;height:0.85rem;"><use href="#icon-chevron-down"></use></svg></button>
+                </div>
+                <button onclick="editProgram('${typeStr}', '${p.id}')" style="background:rgba(59, 130, 246, 0.1); color:#3b82f6; padding:0.65rem; border-radius:14px; cursor:pointer; transition:all 0.2s;"><svg style="width:1.2rem;height:1.2rem;"><use href="#icon-pen"></use></svg></button>
+            </div>
+        </div>`;
+    }
+
+    function updateProgramsUI() {
+        const unifiedList = document.getElementById('unified-prog-list');
+        if(!unifiedList) return;
+
+        let now = new Date();
+        let curJ = g2j(now.getFullYear(), now.getMonth()+1, now.getDate());
+        
+        let viewY = curJ[0];
+        let viewM = curJ[1] + currentProgMonthOffset;
+        
+        while(viewM > 12) { viewM -= 12; viewY++; }
+        while(viewM < 1) { viewM += 12; viewY--; }
+        
+        const mNames = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+        document.getElementById('prog-month-display').innerText = `${mNames[viewM-1]} ${viewY}`;
+
+        let monthKey = `${viewY}-${viewM}`;
+        let todayStr = getDateString(new Date());
+        let html = '';
+
+        // تفکیک کارهای آزاد به انجام‌نشده و انجام‌شده
+        let undoneFree = appState.programs.free.filter(p => !p.done);
+        let doneFree = appState.programs.free.filter(p => p.done).map(p => ({ ...p, _isDated: false }));
+
+        // محاسبه کارهای زمان‌دارِ همین ماه و تفکیک انجام‌نشده و انجام‌شده
+        let undoneDated = [];
+        let doneDated = [];
+        appState.programs.dated.forEach(p => {
+            let startG = new Date(p.date);
+            let startJ = g2j(startG.getFullYear(), startG.getMonth()+1, startG.getDate());
+            let daysInMonth = (viewM <= 6) ? 31 : (viewM <= 11) ? 30 : 29;
+            
+            for(let d=1; d<=daysInMonth; d++) {
+                let g = j2g(viewY, viewM, d);
+                let curD = new Date(g[0], g[1]-1, g[2]);
+                let curDStr = getDateString(curD);
+                
+                if (curDStr < p.date) continue; // قبل از شروع کار
+                
+                let match = false;
+                if (!p.recurrence || p.recurrence === 'none') {
+                    if (curDStr === p.date) match = true;
+                } else if (p.recurrence === 'daily') {
+                    match = true;
+                } else if (p.recurrence === 'weekly') {
+                    let diffTime = Date.UTC(curD.getFullYear(), curD.getMonth(), curD.getDate()) - Date.UTC(startG.getFullYear(), startG.getMonth(), startG.getDate());
+                    let diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays % 7 === 0) match = true;
+                } else if (p.recurrence === 'monthly') {
+                    if (d === startJ[2]) match = true;
+                    if (startJ[2] > daysInMonth && d === daysInMonth) match = true;
+                }
+                
+                if (match) {
+                    let isDone = false;
+                    let doneSubtasks = [];
+                    if (p.completions && p.completions[curDStr]) {
+                        isDone = p.completions[curDStr].done;
+                        doneSubtasks = p.completions[curDStr].subtasks || [];
+                    } else if (p.date === curDStr && p.done) {
+                        isDone = true; 
+                    }
+                    
+                    let inst = {
+                       ...p,
+                       _isDated: true,
+                       instanceDate: curDStr,
+                       instanceDone: isDone,
+                       instanceDoneSubtasks: doneSubtasks
+                    };
+                    if (isDone) doneDated.push(inst);
+                    else undoneDated.push(inst);
+                }
+            }
+        });
+
+        // مرتب‌سازی کارهای زمان‌دار انجام‌نشده (بر اساس ترتیب دستی یا تاریخ)
+        undoneDated.sort((a, b) => a.instanceDate.localeCompare(b.instanceDate));
+        if (appState.programs.datedOrders && appState.programs.datedOrders[monthKey]) {
+            const dOrder = appState.programs.datedOrders[monthKey];
+            undoneDated.sort((a, b) => {
+                const ia = dOrder.indexOf(`${a.id}_${a.instanceDate}`);
+                const ib = dOrder.indexOf(`${b.id}_${b.instanceDate}`);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.instanceDate.localeCompare(b.instanceDate);
+            });
+        }
+
+        // تجمیع تمام کارهای انجام‌شده (تایم‌دار و بدون تایم) در انتهای همه لیست‌ها
+        doneDated.sort((a, b) => a.instanceDate.localeCompare(b.instanceDate));
+        let doneTasks = [...doneFree, ...doneDated];
+        if (appState.programs.doneOrders && appState.programs.doneOrders[monthKey]) {
+            const dnOrder = appState.programs.doneOrders[monthKey];
+            doneTasks.sort((a, b) => {
+                const ka = a._isDated ? `dated_${a.id}_${a.instanceDate}` : `free_${a.id}`;
+                const kb = b._isDated ? `dated_${b.id}_${b.instanceDate}` : `free_${b.id}`;
+                const ia = dnOrder.indexOf(ka);
+                const ib = dnOrder.indexOf(kb);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return 0;
+            });
+        }
+
+        // ذخیره کلیدهای ترتیب فعلی برای عملکرد فلش‌های بالا و پایین
+        currentProgLists = {
+            monthKey: monthKey,
+            free: undoneFree.map(p => p.id),
+            dated: undoneDated.map(p => `${p.id}_${p.instanceDate}`),
+            done: doneTasks.map(p => p._isDated ? `dated_${p.id}_${p.instanceDate}` : `free_${p.id}`)
+        };
+
+        // ۱. کارهای آزاد (انجام‌نشده)
+        if (undoneFree.length > 0) {
+            html += `<div style="font-size:0.85em; font-weight:900; color:#f59e0b; margin:0.5rem 0 0.25rem 0; display:flex; align-items:center; gap:0.5rem;"><svg style="width:1.1rem;height:1.1rem;"><use href="#icon-list"></use></svg> کارهای آزاد (بدون زمان)</div>`;
+            html += undoneFree.map((p, i) => generateProgramCard(p, false, false, false, '', '', 'free', p.id, i === 0, i === undoneFree.length - 1)).join('');
+        }
+
+        // ۲. کارهای زمان‌دار این ماه (انجام‌نشده)
+        if (undoneDated.length > 0) {
+            if (undoneFree.length > 0) html += `<div class="divider" style="margin: 0.5rem 0;"></div>`;
+            html += `<div style="font-size:0.85em; font-weight:900; color:var(--text-teal-bold); margin:0.5rem 0 0.25rem 0; display:flex; align-items:center; gap:0.5rem;"><svg style="width:1.1rem;height:1.1rem;"><use href="#icon-calendar"></use></svg> کارهای این ماه</div>`;
+            
+            html += undoneDated.map((p, i) => {
+                let isPast = p.instanceDate < todayStr;
+                let isToday = p.instanceDate === todayStr;
+                let badgeStyle = isPast ? 'background:var(--bg-emergency); color:white;' : isToday ? 'background:var(--bg-small); color:white;' : 'background:var(--bg-input); color:var(--text-muted);';
+                let badgeText = isPast ? `عقب‌افتاده (${getPersianDateStr(new Date(p.instanceDate))})` : isToday ? 'امروز' : getPersianDateStr(new Date(p.instanceDate));
+                let moveKey = `${p.id}_${p.instanceDate}`;
+                return generateProgramCard(p, true, isPast, isToday, badgeText, badgeStyle, 'dated', moveKey, i === 0, i === undoneDated.length - 1);
+            }).join('');
+        }
+
+        // ۳. تمام کارهای انجام‌شده (تایم‌دار و بدون تایم) در آخر آخر لیست‌ها
+        if (doneTasks.length > 0) {
+            if (undoneFree.length > 0 || undoneDated.length > 0) html += `<div class="divider" style="margin: 0.5rem 0;"></div>`;
+            html += `<div style="font-size:0.85em; font-weight:900; color:var(--text-muted); margin:0.5rem 0 0.25rem 0; display:flex; align-items:center; gap:0.5rem;"><svg style="width:1.1rem;height:1.1rem;"><use href="#icon-check"></use></svg> انجام شده‌ها</div>`;
+            html += doneTasks.map((p, i) => {
+                let isDated = p._isDated;
+                let badgeStyle = 'background:var(--bg-input); color:var(--text-muted);';
+                let badgeText = isDated ? getPersianDateStr(new Date(p.instanceDate)) : '';
+                let moveKey = isDated ? `dated_${p.id}_${p.instanceDate}` : `free_${p.id}`;
+                return generateProgramCard(p, isDated, false, false, badgeText, badgeStyle, 'done', moveKey, i === 0, i === doneTasks.length - 1);
+            }).join('');
+        }
+
+        if (undoneFree.length === 0 && undoneDated.length === 0 && doneTasks.length === 0) {
+            html = `<div style="text-align:center; color:var(--text-muted); padding:3rem 2rem; background:var(--bg-input); border-radius:24px; font-weight:700; font-size:0.9em; border:1px dashed var(--nav-border);">در این ماه کاری ثبت نشده است.</div>`;
+        }
+
+        unifiedList.innerHTML = html;
+    }
+
+    function toggleCustomDateInput() { document.getElementById('new-task-date-custom').style.display = document.getElementById('new-task-date-type').value === 'custom' ? 'flex' : 'none'; }
+
+    function addTask() {
+        const val = document.getElementById('new-task-input').value.trim();
+        if (!val) return;
+        let sDate = new Date(); sDate.setHours(0,0,0,0);
+        if (document.getElementById('new-task-date-type').value === 'custom') {
+            const g = j2g(parseInt(document.getElementById('task-jy').value), parseInt(document.getElementById('task-jm').value), parseInt(document.getElementById('task-jd').value));
+            sDate = new Date(g[0], g[1]-1, g[2], 0,0,0,0);
+        }
+        if (editingTaskId) {
+            let t = appState.tasks.find(x => x.id === editingTaskId); if (t) { t.name = val; t.startDate = sDate.toISOString(); }
+            editingTaskId = null; document.getElementById('btn-add-task').innerText = "افزودن عادت"; document.getElementById('btn-cancel-edit').classList.add('hidden');
+        } else {
+            appState.tasks.push({ id: 'tk_' + Date.now(), name: val, startDate: sDate.toISOString(), biteDefs: { small:'', special:'', emergency:'' } });
+        }
+        document.getElementById('new-task-input').value = ''; document.getElementById('new-task-date-type').value = 'today'; toggleCustomDateInput(); saveData();
+    }
+
+    function editTask(id) {
+        let t = appState.tasks.find(x => x.id === id); if(!t) return;
+        editingTaskId = id; document.getElementById('new-task-input').value = t.name; document.getElementById('new-task-date-type').value = 'custom'; toggleCustomDateInput();
+        let d = new Date(t.startDate); let j = g2j(d.getFullYear(), d.getMonth()+1, d.getDate());
+        document.getElementById('task-jd').value = j[2]; document.getElementById('task-jm').value = j[1]; document.getElementById('task-jy').value = j[0];
+        document.getElementById('btn-add-task').innerText = "ذخیره تغییرات"; document.getElementById('btn-cancel-edit').classList.remove('hidden'); switchTab('tasks');
+    }
+    
+    function cancelEdit() { editingTaskId=null; document.getElementById('new-task-input').value=''; document.getElementById('new-task-date-type').value='today'; toggleCustomDateInput(); document.getElementById('btn-add-task').innerText="افزودن عادت"; document.getElementById('btn-cancel-edit').classList.add('hidden'); }
+    
+    function removeTask(id) {
+        showCustomMsg("حذف عادت", "آیا از حذف کامل این عادت اطمینان دارید؟", "icon-trash", "color:#ef4444", `
+            <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                <button onclick="closeMsgBox()" style="flex:1; background:var(--bg-input); padding:1.25rem; border-radius:24px; font-weight:700; cursor:pointer;">انصراف</button>
+                <button onclick="appState.tasks=appState.tasks.filter(t=>t.id!=='${id}'); saveData(); closeMsgBox();" style="flex:1; background:#ef4444; color:white; padding:1.25rem; border-radius:24px; font-weight:700; border:none; cursor:pointer;">حذف کن</button>
+            </div>
+        `);
+    }
+
+    function getTaskStatus(startD, targetDStr) {
+        let s = new Date(startD); s.setHours(0,0,0,0); let t = new Date(targetDStr); t.setHours(0,0,0,0);
+        let days = Math.floor((t - s) / 86400000) + 1; if (days < 1) return null;
+        return { totalDays: days, cycle: Math.ceil(days / 40), day: ((days - 1) % 40) + 1 };
+    }
+
+    function changeDay(offset) { currentTrackerOffset += offset; if(currentTrackerOffset > 0) currentTrackerOffset = 0; updateTrackerUI(); }
+
+    function generateGridReport(t, st) {
+        let gridHtml = '';
+        for (let c = st.cycle; c >= 1; c--) {
+            let cnt = { perfect:0, small:0, special:0, emergency:0 }; let grid = '';
+            for (let d = 1; d <= 40; d++) {
+                let offset = ((c - 1) * 40) + (d - 1); let isFut = offset >= st.totalDays;
+                let bgCol = isFut ? "transparent" : "var(--bg-card)"; let borderCol = isFut ? "1.5px dashed var(--text-muted)" : "none";
+                if (!isFut) {
+                    let cd = new Date(t.startDate); cd.setHours(0,0,0,0); cd.setDate(cd.getDate() + offset);
+                    let log = (appState.logs[getDateString(cd)] || {})[t.id];
+                    if (log === 'perfect') { bgCol = "#eab308"; cnt.perfect++; }
+                    if (log === 'small') { bgCol = "#10b981"; cnt.small++; }
+                    if (log === 'special') { bgCol = "#f97316"; cnt.special++; }
+                    if (log === 'emergency') { bgCol = "#ef4444"; cnt.emergency++; }
+                }
+                grid += `<div class="aspect-square" style="background-color:${bgCol}; border:${borderCol};"></div>`;
+            }
+            gridHtml += `<div><div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; font-size:0.85em; font-weight:700; color:var(--text-muted);"><span>چله ${c}</span><span style="display:flex; gap:0.75rem;"><span style="color:#eab308; display:flex; align-items:center; gap:3px;"><svg style="width:12px;height:12px;"><use href="#icon-star"></use></svg>${cnt.perfect}</span><span style="color:#10b981; display:flex; align-items:center; gap:3px;"><svg style="width:12px;height:12px;"><use href="#icon-check"></use></svg>${cnt.small}</span> <span style="color:#f97316; display:flex; align-items:center; gap:3px;"><svg style="width:12px;height:12px;"><use href="#icon-check"></use></svg>${cnt.special}</span> <span style="color:#ef4444; display:flex; align-items:center; gap:3px;"><svg style="width:12px;height:12px;"><use href="#icon-check"></use></svg>${cnt.emergency}</span></span></div><div class="grid-cols-10">${grid}</div></div>`;
+        }
+        return gridHtml;
+    }
+
+    function updateUI() {
+        const tl = document.getElementById('tasks-list'); tl.innerHTML = '';
+        if (appState.tasks.length === 0) tl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:2.5rem 2rem; border-radius:28px; font-weight:500; background:var(--bg-card); box-shadow:var(--shadow-card);">عادتی ثبت نشده است.</div>`;
+        
+        appState.tasks.forEach(t => {
+            let d = t.biteDefs || {small:'', special:'', emergency:''};
+            tl.innerHTML += `
+            <details class="card draggable-card" data-id="${t.id}" style="padding:0; overflow:hidden; margin-bottom:1.25rem;" draggable="true">
+                <summary style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem; cursor:pointer;">
+                    <div>
+                        <div style="font-weight:900; font-size:1.1em; color:var(--text-main); display:flex; align-items:center; gap:0.5rem;">
+                            ${t.name}
+                            <svg class="details-arrow" style="width: 1rem; height: 1rem; color:var(--text-muted); transition: transform 0.4s;"><use href="#icon-chevron-left"></use></svg>
+                        </div>
+                        <div style="font-size:0.8em; color:var(--text-muted); margin-top:0.5rem; font-weight:500;">شروع: ${getPersianDateStr(new Date(t.startDate))}</div>
+                    </div>
+                    <div style="display:flex; gap:0.5rem;" onclick="event.preventDefault();">
+                        <button onclick="editTask('${t.id}')" style="background:rgba(59, 130, 246, 0.1); color:#3b82f6; padding:0.85rem; border-radius:20px; cursor:pointer;"><svg style="width:1.2rem;height:1.2rem;"><use href="#icon-pen"></use></svg></button>
+                        <button onclick="removeTask('${t.id}')" style="background:var(--bg-emergency-off); color:#ef4444; padding:0.85rem; border-radius:20px; cursor:pointer;"><svg style="width:1.2rem;height:1.2rem;"><use href="#icon-trash"></use></svg></button>
+                    </div>
+                </summary>
+                <div class="settings-content" style="padding: 0 1.5rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:0.75rem; border-top: 1px solid var(--bg-input); padding-top: 1.25rem;">
+                    <div style="font-size:0.85em; font-weight:900; color:var(--text-teal-bold); margin-bottom:0.25rem;">تعریف لقمه‌های این عادت:</div>
+                    <div style="font-size:0.8em; color:var(--text-muted); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.25rem;"><svg style="width:14px;height:14px;color:#eab308;"><use href="#icon-star"></use></svg> لقمه عالی (ستاره) نیازی به تعریف ندارد.</div>
+                    <input type="text" style="background:var(--input-sm-bg); border:1.5px solid var(--input-sm-border); color:var(--input-sm-text); border-radius:16px; padding:1rem; width:100%; box-sizing:border-box;" placeholder="لقمه کوچک:" value="${d.small}" oninput="appState.tasks.find(x=>x.id=='${t.id}').biteDefs.small=this.value; localStorage.setItem('chelleh_data_v4', JSON.stringify(appState));">
+                    <input type="text" style="background:var(--input-sp-bg); border:1.5px solid var(--input-sp-border); color:var(--input-sp-text); border-radius:16px; padding:1rem; width:100%; box-sizing:border-box;" placeholder="لقمه ویژه:" value="${d.special}" oninput="appState.tasks.find(x=>x.id=='${t.id}').biteDefs.special=this.value; localStorage.setItem('chelleh_data_v4', JSON.stringify(appState));">
+                    <input type="text" style="background:var(--input-em-bg); border:1.5px solid var(--input-em-border); color:var(--input-em-text); border-radius:16px; padding:1rem; width:100%; box-sizing:border-box;" placeholder="لقمه اضطراری:" value="${d.emergency}" oninput="appState.tasks.find(x=>x.id=='${t.id}').biteDefs.emergency=this.value; localStorage.setItem('chelleh_data_v4', JSON.stringify(appState));">
+                </div>
+            </details>`;
+        });
+
+        // --- بخش داشبورد حرفه‌ای گزارش ---
+        const rc = document.getElementById('report-details'); rc.innerHTML = '';
+        
+        if (appState.tasks.length === 0) {
+            rc.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:2.5rem 2rem; border-radius:28px; font-weight:500; background:var(--bg-card); box-shadow:var(--shadow-card);">گزارشی برای نمایش وجود ندارد.</div>`;
+        } else {
+            let dashPerfect=0, dashSmall=0, dashSpecial=0, dashEmergency=0, dashTotal=0;
+            let activeDays = 0;
+            for(let d in appState.logs) {
+                let hasLog = false;
+                for(let t in appState.logs[d]) {
+                    hasLog = true;
+                    if(appState.logs[d][t] === 'perfect') dashPerfect++;
+                    else if(appState.logs[d][t] === 'small') dashSmall++;
+                    else if(appState.logs[d][t] === 'special') dashSpecial++;
+                    else if(appState.logs[d][t] === 'emergency') dashEmergency++;
+                    dashTotal++;
+                }
+                if(hasLog) activeDays++;
+            }
+            
+            // آمار امروز و دیروز (محاسبه امتیاز)
+            let todayPerfect=0, todaySmall=0, todaySpecial=0, todayEmergency=0, todayTotal=0;
+            let todayPoints=0, yesterdayPoints=0;
+            
+            let todayDate = new Date();
+            let todayStr = getDateString(todayDate);
+            
+            let yesterdayDate = new Date();
+            yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+            let yesterdayStr = getDateString(yesterdayDate);
+            
+            appState.tasks.forEach(t => {
+                // بررسی امروز
+                let tLog = appState.logs[todayStr]?.[t.id];
+                if (tLog === 'perfect') { todayPerfect++; todayTotal++; todayPoints += 20; }
+                else if (tLog === 'small') { todaySmall++; todayTotal++; todayPoints += 10; }
+                else if (tLog === 'special') { todaySpecial++; todayTotal++; todayPoints += 5; }
+                else if (tLog === 'emergency') { todayEmergency++; todayTotal++; todayPoints += 1; }
+                
+                // بررسی دیروز
+                let yLog = appState.logs[yesterdayStr]?.[t.id];
+                if (yLog === 'perfect') yesterdayPoints += 20;
+                else if (yLog === 'small') yesterdayPoints += 10;
+                else if (yLog === 'special') yesterdayPoints += 5;
+                else if (yLog === 'emergency') yesterdayPoints += 1;
+            });
+
+            let pfPer = dashTotal ? Math.round((dashPerfect/dashTotal)*100) : 0;
+            let sPer = dashTotal ? Math.round((dashSmall/dashTotal)*100) : 0;
+            let spPer = dashTotal ? Math.round((dashSpecial/dashTotal)*100) : 0;
+            let ePer = dashTotal ? Math.round((dashEmergency/dashTotal)*100) : 0;
+            
+            let tpfPer = todayTotal ? Math.round((todayPerfect/todayTotal)*100) : 0;
+            let tsPer = todayTotal ? Math.round((todaySmall/todayTotal)*100) : 0;
+            let tspPer = todayTotal ? Math.round((todaySpecial/todayTotal)*100) : 0;
+            let tePer = todayTotal ? Math.round((todayEmergency/todayTotal)*100) : 0;
+            
+            let trendIcon = todayPoints > yesterdayPoints ? '🚀' : todayPoints < yesterdayPoints ? '📉' : '➖';
+            let trendColor = todayPoints > yesterdayPoints ? '#10b981' : todayPoints < yesterdayPoints ? '#ef4444' : 'var(--text-muted)';
+
+            let dashHtml = `
+            <div class="card" style="padding:1.5rem; background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-input) 100%); margin-bottom:1.5rem; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:-20px; left:-20px; width:100px; height:100px; background:radial-gradient(circle, rgba(13,148,136,0.1) 0%, transparent 70%); border-radius:50%;"></div>
+                
+                <h3 style="font-weight:900; margin-bottom:1.25rem; font-size:1.1em; color:var(--text-main); display:flex; align-items:center;">
+                    <svg style="width:1.25rem;height:1.25rem;margin-left:0.5rem;color:var(--text-teal);"><use href="#icon-pie-chart"></use></svg> داشبورد هوشمند
+                </h3>
+                
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                    <div style="background:var(--bg-card); padding:1rem; border-radius:24px; text-align:center; box-shadow:var(--shadow-sm);">
+                        <div style="font-size:1.75em; font-weight:900; color:var(--text-teal-bold);">${appState.tasks.length}</div>
+                        <div style="font-size:0.75em; font-weight:700; color:var(--text-muted); margin-top:0.25rem;">عادت فعال</div>
+                    </div>
+                    <div style="background:var(--bg-card); padding:1rem; border-radius:24px; text-align:center; box-shadow:var(--shadow-sm);">
+                        <div style="font-size:1.75em; font-weight:900; color:var(--text-teal-bold);">${activeDays}</div>
+                        <div style="font-size:0.75em; font-weight:700; color:var(--text-muted); margin-top:0.25rem;">روز فعالیت</div>
+                    </div>
+                </div>
+
+                <!-- نمودار کلی -->
+                <div style="background:var(--bg-card); padding:1.25rem; border-radius:24px; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8em; font-weight:900; margin-bottom:0.75rem;">
+                        <span style="color:#eab308;"><svg style="width:10px;height:10px;margin-left:2px;"><use href="#icon-star"></use></svg>${pfPer}%</span>
+                        <span style="color:#10b981;">کوچک ${sPer}%</span>
+                        <span style="color:#f97316;">ویژه ${spPer}%</span>
+                        <span style="color:#ef4444;">اضطراری ${ePer}%</span>
+                    </div>
+                    <div style="height:12px; border-radius:6px; background:var(--bg-input); display:flex; overflow:hidden;">
+                        <div style="width:${pfPer}%; background:#eab308; transition:width 1s ease;"></div>
+                        <div style="width:${sPer}%; background:#10b981; transition:width 1s ease;"></div>
+                        <div style="width:${spPer}%; background:#f97316; transition:width 1s ease;"></div>
+                        <div style="width:${ePer}%; background:#ef4444; transition:width 1s ease;"></div>
+                    </div>
+                </div>
+            </div>
+            `;
+            
+            let sendReportHtml = `
+            <button onclick="copyFullReport()" class="btn-primary" style="margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center; gap:0.5rem; font-size:1.05em; padding:1.25rem;">
+                <svg style="width:1.25rem;height:1.25rem;"><use href="#icon-copy"></use></svg> ارسال گزارش کتبی وضعیت
+            </button>`;
+            
+            let reportsHtml = '';
+            appState.tasks.forEach(t => {
+                let st = getTaskStatus(t.startDate, todayStr); if(!st) return;
+                
+                // محاسبه مجموع لقمه‌ها از ابتدا تا انتها
+                let totPerfect = 0, totSmall = 0, totSpecial = 0, totEmergency = 0;
+                for(let d in appState.logs) {
+                    if(appState.logs[d][t.id] === 'perfect') totPerfect++;
+                    else if(appState.logs[d][t.id] === 'small') totSmall++;
+                    else if(appState.logs[d][t.id] === 'special') totSpecial++;
+                    else if(appState.logs[d][t.id] === 'emergency') totEmergency++;
+                }
+                
+                let missedDays = st.totalDays - (totPerfect + totSmall + totSpecial + totEmergency);
+
+                let stForReport = getTaskStatus(t.startDate, todayStr);
+                let gridHtml = generateGridReport(t, stForReport);
+
+                let summaryHtml = `
+                    <summary style="display:flex; flex-direction:column; padding:1.25rem 1.5rem; cursor:pointer; user-select:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:0.85rem;">
+                            <span style="font-weight:900; font-size:1.1em; color:var(--text-main);">${t.name}</span>
+                            <span style="color:var(--text-teal-bold); background:rgba(13,148,136,0.1); padding:0.4rem 0.85rem; border-radius:12px; font-size:0.75em; font-weight:900;">چله ${st.cycle} | روز ${st.day}</span>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; font-size:0.75em; font-weight:900; background:var(--bg-app); padding:0.6rem 0.85rem; border-radius:12px; border:1px solid var(--bg-input);">
+                            <span style="color:#eab308; display:flex; align-items:center; gap:3px;"><svg style="width:14px;height:14px;"><use href="#icon-star"></use></svg> ${totPerfect}</span>
+                            <span style="color:var(--nav-border); opacity:0.5;">|</span>
+                            <span style="color:#10b981;">کوچک: ${totSmall}</span>
+                            <span style="color:var(--nav-border); opacity:0.5;">|</span>
+                            <span style="color:#f97316;">ویژه: ${totSpecial}</span>
+                            <span style="color:var(--nav-border); opacity:0.5;">|</span>
+                            <span style="color:#ef4444;">اضطراری: ${totEmergency}</span>
+                            <span style="color:var(--nav-border); opacity:0.5;">|</span>
+                            <span style="color:var(--text-muted);">خالی: ${missedDays}</span>
+                        </div>
+                    </summary>
+                `;
+
+                let html = `<details class="card draggable-card" data-id="${t.id}" style="padding:0; overflow:hidden;" draggable="true">${summaryHtml}<div style="padding:1.5rem; background:var(--bg-input); display:flex; flex-direction:column; gap:1.5rem;">`;
+                reportsHtml += html + gridHtml + `</div></details>`;
+            });
+
+            // --- مربی هوشمند (تحلیل متنی آفلاین با منطق جدید) ---
+            let analysisHtml = '';
+            if (appState.tasks.length > 0) {
+                let msg = `<b>رفیق جان؛</b><br>تو الان <b>${appState.tasks.length} تا عادت فعال</b> داری.<br><br>`;
+                
+                appState.tasks.forEach(t => {
+                    let pf=0, s=0, sp=0, em=0, tot=0;
+                    let todayDate = new Date(); todayDate.setHours(0,0,0,0);
+                    let todayStr = getDateString(todayDate);
+                    let st = getTaskStatus(t.startDate, todayStr);
+                    
+                    for(let d in appState.logs) {
+                        if(appState.logs[d][t.id] === 'perfect') pf++;
+                        else if(appState.logs[d][t.id] === 'small') s++;
+                        else if(appState.logs[d][t.id] === 'special') sp++;
+                        else if(appState.logs[d][t.id] === 'emergency') em++;
+                        if(appState.logs[d][t.id]) tot++;
+                    }
+                    
+                    if(st && st.totalDays > 0) {
+                        if (tot === 0) {
+                            let opts = [
+                                `هنوز هیچ قدمی براش برنداشتی. امروز بهترین زمان برای شروعه، منتظر چی هستی؟ ⏳`,
+                                `دفتر این عادتت کاملاً سفیده! وقتشه قلم رو برداری و اولین روزش رو با قدرت ثبت کنی. 📝`,
+                                `انگار این عادت رو فراموش کردی! همین الان یه یاعلی بگو و شروعش کن. 🚀`
+                            ];
+                            msg += `در مورد «<b>${t.name}</b>»: ` + opts[Math.floor(Math.random() * opts.length)] + `<br><br>`;
+                        } else {
+                            let missedDays = st.totalDays - tot;
+                            
+                            let sPer = Math.round((s/st.totalDays)*100);
+                            let pfPer = Math.round((pf/st.totalDays)*100);
+                            let emPer = Math.round((em/st.totalDays)*100);
+                            let missedPer = Math.round((missedDays/st.totalDays)*100);
+                            
+                            // محاسبه زنجیره متوالی (Streak)
+                            let streak = 0;
+                            let checkDate = new Date(todayDate);
+                            if ((appState.logs[getDateString(checkDate)] || {})[t.id]) streak++;
+                            
+                            for(let i=1; i<st.totalDays; i++) {
+                                checkDate.setDate(checkDate.getDate() - 1);
+                                if ((appState.logs[getDateString(checkDate)] || {})[t.id]) streak++;
+                                else break;
+                            }
+                            
+                            msg += `در مورد «<b>${t.name}</b>»: `;
+                            let feedback = "";
+                            
+                            if (pfPer >= 10) {
+                                let opts = [
+                                    `وضعیتت تو این عادت عالیه! 🌟 ${pfPer}٪ از روزهات رو با لقمه عالی (ستاره‌دار) پشت سر گذاشتی. همین فرمون برو جلو!`,
+                                    `فوق‌العاده‌ای! داشتن ${pfPer}٪ لقمه عالی نشون می‌ده چقدر مصمم هستی. این عادت داره به بهترین شکل تو وجودت نهادینه می‌شه. 🚀`,
+                                    `محشره! کیفیت کارت بالاست و ${pfPer}٪ روزهات عالی ثبت شده. بهت افتخار می‌کنم رفیق. 🏆`
+                                ];
+                                if (emPer >= 10) {
+                                    opts = opts.map(txt => txt + ` فقط حواست باشه که ${emPer}٪ هم لقمه اضطراری داشتی، نذار این دوگانگی بهت ضربه بزنه!`);
+                                }
+                                feedback = opts[Math.floor(Math.random() * opts.length)];
+                            } else if (emPer >= 10) {
+                                let opts = [
+                                    `وضعیتت اصلاً جالب نیست! 🔴 ${emPer}٪ از روزهات با لقمه اضطراری گذشته. اینجوری عادتت جون نمی‌گیره، باید بیشتر تلاش کنی.`,
+                                    `خطر! ⚠️ ثبت ${emPer}٪ لقمه اضطراری یعنی داری با خودت تعارف می‌کنی. وقتشه یه تکون اساسی به خودت بدی و به لقمه‌های کوچیک برگردی.`,
+                                    `این عادت نیاز به مراقبت اورژانسی داره! ${emPer}٪ روزهات اضطراری بوده. نذار زحماتت هدر بره، از فردا محکم‌تر قدم بردار. 🚨`
+                                ];
+                                feedback = opts[Math.floor(Math.random() * opts.length)];
+                            } else if (sPer < 70) {
+                                let opts = [
+                                    `وضعیتت خیلی خوب نیست و نیاز به تلاش بیشتری داری. 🌱 فقط ${sPer}٪ روزهات با لقمه کوچیک گذشته، سعی کن این درصد رو به بالای ۷۰ برسونی.`,
+                                    `روندت نوسان داره. برای اینکه این عادت محکم بشه، باید لقمه‌های کوچیکت بیشتر بشه (الان ${sPer}٪ هست). جا نزن! 💪`,
+                                    `هنوز به اون ثبات لازم نرسیدی. ثبت ${sPer}٪ لقمه کوچیک نشون میده باید تمرکزت رو بیشتر کنی. من می‌دونم که از پسش برمیای. 🎯`
+                                ];
+                                if (missedPer > 20) {
+                                     opts = opts.map(txt => txt + ` راستی ${missedPer}٪ از روزهات هم کاملاً خالی مونده که خیلی نگران‌کننده‌ست!`);
+                                }
+                                feedback = opts[Math.floor(Math.random() * opts.length)];
+                            } else {
+                                let opts = [
+                                    `وضعیتت خوب و باثباته! ✅ ${sPer}٪ روزهات با موفقیت و با لقمه کوچیک ثبت شده. حالا وقتشه کم‌کم لقمه‌های عالی رو هم قاطیش کنی.`,
+                                    `آفرین! روند پایداری داری (${sPer}٪ لقمه کوچیک). این نشون می‌ده نظم خوبی پیدا کردی. به همین مسیر ادامه بده. 📈`,
+                                    `عملکردت قابل قبوله. تونستی ${sPer}٪ روزها رو به لقمه اصلی پایبند بمونی. برای ستاره‌دار شدن آماده‌ای؟ ⭐`
+                                ];
+                                feedback = opts[Math.floor(Math.random() * opts.length)];
+                            }
+                            
+                            if(streak >= 7 && pfPer < 10 && emPer < 10) {
+                                feedback = `یک زنجیره طلایی <b>${streak} روزه</b> ساختی! ` + feedback;
+                            }
+                            
+                            msg += feedback + `<br><br>`;
+                        }
+                    }
+                });
+                
+                msg += `با قدرت ادامه بده ✌🏻`;
+
+                analysisHtml = `<div class="card" style="margin-top:1.5rem; background:rgba(13,148,136,0.05); border:1.5px solid rgba(13,148,136,0.2); line-height:2; color:var(--text-main); font-size:0.95em; padding:1.5rem; border-radius:28px;">
+                    <div style="display:flex; align-items:center; gap:0.5rem; font-weight:900; margin-bottom:1rem; color:var(--text-teal-bold);">
+                        <svg style="width:1.5rem;height:1.5rem;"><use href="#icon-info"></use></svg> تحلیل‌گر هوشمند چله‌نشین
+                    </div>
+                    ${msg}
+                </div>`;
+            }
+
+            rc.innerHTML = dashHtml + sendReportHtml + reportsHtml + analysisHtml;
+        }
+        
+        updateTrackerUI();
+    }
+
+    window.copyFullReport = function() {
+        let todayStr = getDateString(new Date());
+        let reportText = `📊 گزارش وضعیت چله‌نشین\n`;
+        reportText += `🎯 تعداد عادت‌های فعال: ${appState.tasks.length}\n`;
+        reportText += `ــــــــــــــــــــــــــــــــــــــــ\n\n`;
+
+        appState.tasks.forEach(t => {
+            let st = getTaskStatus(t.startDate, todayStr);
+            if(!st) return;
+
+            let totPerfect = 0, totSmall = 0, totSpecial = 0, totEmergency = 0;
+            for(let d in appState.logs) {
+                if(appState.logs[d][t.id] === 'perfect') totPerfect++;
+                else if(appState.logs[d][t.id] === 'small') totSmall++;
+                else if(appState.logs[d][t.id] === 'special') totSpecial++;
+                else if(appState.logs[d][t.id] === 'emergency') totEmergency++;
+            }
+            let missedDays = st.totalDays - (totPerfect + totSmall + totSpecial + totEmergency);
+
+            reportText += `🔹 عادت: ${t.name}\n`;
+            reportText += `📅 وضعیت: چله ${st.cycle} | روز ${st.day}\n\n`;
+            reportText += `عملکرد تا امروز:\n`;
+            
+            if (totPerfect > 0) reportText += `🌟 عالی (ستاره): ${totPerfect}\n`;
+            if (totSmall > 0) reportText += `✅ کوچک: ${totSmall}\n`;
+            if (totSpecial > 0) reportText += `🔶 ویژه: ${totSpecial}\n`;
+            if (totEmergency > 0) reportText += `🔴 اضطراری: ${totEmergency}\n`;
+            if (missedDays > 0) reportText += `🔲 روزهای خالی: ${missedDays}\n`;
+            
+            reportText += `ــــــــــــــــــــــــــــــــــــــــ\n\n`;
+        });
+
+        let txtArea = document.createElement("textarea");
+        txtArea.value = reportText;
+        txtArea.style.position="fixed"; txtArea.style.opacity="0";
+        document.body.appendChild(txtArea);
+        txtArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(txtArea);
+        
+        showMsg("کپی شد", "گزارش وضعیت شما با موفقیت کپی شد. می‌توانید در جای دلخواه Paste کنید.", "icon-copy", "color:#10b981");
+    };
+
+    window.toggleTrackerReport = function(id) {
+        const el = document.getElementById('tracker-report-' + id);
+        if(el) { el.style.display = el.style.display === 'none' ? 'flex' : 'none'; }
+    }
+
+    function updateTrackerUI() {
+        const trC = document.getElementById('tracker-content');
+        let dt = new Date(); dt.setHours(0,0,0,0); dt.setDate(dt.getDate() + currentTrackerOffset);
+        document.getElementById('tracker-date-display').innerText = getPersianDateStr(dt);
+        let dtStr = getDateString(dt);
+        
+        if (appState.tasks.length === 0) { 
+            trC.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:2.5rem 2rem; background:var(--bg-card); border-radius:28px; box-shadow:var(--shadow-card); font-weight:500;">عادتی اضافه نشده.</div>`; return; 
+        }
+
+        let html = ''; let logs = appState.logs[dtStr] || {}; let act = false;
+        let todayStr = getDateString(new Date());
+        
+        appState.tasks.forEach(t => {
+            let st = getTaskStatus(t.startDate, dtStr); if(!st) return; act = true; let sel = logs[t.id];
+            
+            let stForReport = getTaskStatus(t.startDate, todayStr);
+            let gridHtml = generateGridReport(t, stForReport);
+
+            html += `<div class="card draggable-card" data-id="${t.id}" style="padding: 0; overflow:hidden; margin-bottom:1rem;" draggable="true">
+                <div style="padding: 0.85rem 1.25rem;">
+                    <div class="tracker-card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; cursor:pointer;" onclick="toggleTrackerReport('${t.id}')">
+                        <span style="font-weight:900; font-size:1.1em; color:var(--text-main); display:flex; align-items:center;">
+                            ${t.name}
+                            <span style="background:rgba(13,148,136,0.08); padding:4px; border-radius:10px; margin-right:0.5rem; display:flex; align-items:center; justify-content:center;">
+                                <svg style="width:1rem;height:1rem;color:var(--text-teal);"><use href="#icon-pie-chart"></use></svg>
+                            </span>
+                        </span>
+                        <span style="font-size:0.8em; font-weight:700; background:rgba(13,148,136,0.1); color:var(--text-teal-bold); padding:0.4rem 1rem; border-radius:16px;">چله ${st.cycle} | روز ${st.day}</span>
+                    </div>
+                    <div class="bite-selector">
+                        <label class="bite-option perfect"><input type="radio" name="${t.id}_${dtStr}" ${sel==='perfect'?'checked':''} onclick="saveLog('${dtStr}','${t.id}','perfect')"><div class="bite-label"><svg style="width:1.2rem;height:1.2rem;"><use href="#icon-star"></use></svg></div></label>
+                        <label class="bite-option small"><input type="radio" name="${t.id}_${dtStr}" ${sel==='small'?'checked':''} onclick="saveLog('${dtStr}','${t.id}','small')"><div class="bite-label">کوچک</div></label>
+                        <label class="bite-option special"><input type="radio" name="${t.id}_${dtStr}" ${sel==='special'?'checked':''} onclick="saveLog('${dtStr}','${t.id}','special')"><div class="bite-label">ویژه</div></label>
+                        <label class="bite-option emergency"><input type="radio" name="${t.id}_${dtStr}" ${sel==='emergency'?'checked':''} onclick="saveLog('${dtStr}','${t.id}','emergency')"><div class="bite-label">اضطراری</div></label>
+                    </div>
+                </div>
+                <div id="tracker-report-${t.id}" style="display:none; padding:1.25rem; background:var(--bg-input); border-top:1px solid var(--nav-border); flex-direction:column; gap:1.5rem; animation: slideDown 0.3s ease;">
+                    ${gridHtml}
+                </div>
+            </div>`;
+        });
+        trC.innerHTML = act ? html : `<div style="text-align:center; color:var(--text-muted); padding:2.5rem 2rem; background:var(--bg-card); border-radius:28px; box-shadow:var(--shadow-card); font-weight:500;">برای این تاریخ عادتی وجود ندارد.</div>`;
+    }
+
+    function saveLog(dtStr, tId, val) {
+        playTickSound();
+        if (!appState.logs[dtStr]) appState.logs[dtStr] = {};
+        if (appState.logs[dtStr][tId] === val) delete appState.logs[dtStr][tId]; else appState.logs[dtStr][tId] = val;
+        saveData();
+    }
+
+    function setRandomQuote() {
+        const fullQuote = getRobustUniqueItem(rawQuotes, 'robust_quote_db_v1_aban'); 
+        const parts = fullQuote.match(/(.+?)\s*\((.+)\)/);
+        const wq = document.getElementById('welcome-quote');
+        if(wq) wq.innerHTML = parts ? `${parts[1]}<br><br><span style="font-size:0.85em; color:var(--text-teal); font-weight:700; display:block; margin-top:0.5rem; opacity:0.9;">- ${parts[2]}</span>` : fullQuote;
+    }
+    
+    function changeVerse() {
+        const fullVerse = getRobustUniqueItem(rawVerses, 'robust_verse_db_v1_aban'); 
+        if(!fullVerse) return;
+        document.getElementById('verse-text').innerText = fullVerse.a;
+        document.getElementById('verse-translation').innerText = fullVerse.t;
+        document.getElementById('verse-tafsir').innerText = fullVerse.d;
+    }
+
+    applyThemeSettings(); initJalaliPicker(); loadData(); initSecurity(); changeVerse(); setRandomQuote();
+    
+    ['tasks-list', 'tracker-content', 'report-details'].forEach(id => {
+        makeListSortable(id);
+    });
+
+</script>
+</body>
+</html>
