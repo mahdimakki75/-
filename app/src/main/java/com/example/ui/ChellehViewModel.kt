@@ -18,7 +18,11 @@ import com.example.data.MainTab
 import com.example.data.QuoteItem
 import com.example.data.RecurrenceType
 import com.example.data.VerseItem
+import androidx.compose.ui.text.font.FontFamily
 import com.example.notification.ChellehNotificationScheduler
+import com.example.ui.theme.VazirmatnDownloadState
+import com.example.ui.theme.VazirmatnFontFamily
+import com.example.ui.theme.VazirmatnFontManager
 import com.example.util.JalaliCalendar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,8 +41,11 @@ sealed interface AppStage {
 data class ChellehUiState(
     val stage: AppStage = AppStage.Loading,
     val selectedTab: MainTab = MainTab.TRACKER,
+    val hasRequestedNotificationPermission: Boolean = false,
     val isDarkMode: Boolean = false,
     val fontScale: FontScaleOption = FontScaleOption.MD,
+    val activeFontFamily: FontFamily = VazirmatnFontFamily,
+    val fontDownloadState: VazirmatnDownloadState = VazirmatnDownloadState.BUNDLED_OFFLINE,
     val pin: String? = null,
     val dailyReminder: DailyReminderConfig = DailyReminderConfig(),
     val appState: ChellehAppState = ChellehAppState(),
@@ -57,8 +64,11 @@ class ChellehViewModel(
     private val _uiState = MutableStateFlow(ChellehUiState())
     val uiState: StateFlow<ChellehUiState> = _uiState.asStateFlow()
 
+    private var unregisterNetworkObserver: (() -> Unit)? = null
+
     init {
         ChellehNotificationScheduler.ensureChannels(appContext)
+        initVazirmatnFont()
         viewModelScope.launch {
             val initial = repository.settingsFlow.first()
             val quote = repository.nextUniqueQuote()
@@ -67,6 +77,7 @@ class ChellehViewModel(
             _uiState.update {
                 it.copy(
                     stage = if (initial.hasCompletedTutorial) AppStage.Welcome else AppStage.OnboardingTutorial,
+                    hasRequestedNotificationPermission = initial.hasRequestedNotificationPermission,
                     isDarkMode = initial.isDarkMode,
                     fontScale = initial.fontScale,
                     pin = initial.pin,
@@ -77,6 +88,72 @@ class ChellehViewModel(
                 )
             }
         }
+    }
+
+    private fun initVazirmatnFont() {
+        val cached = VazirmatnFontManager.loadCachedFontFamily(appContext)
+        if (cached != null) {
+            _uiState.update {
+                it.copy(
+                    activeFontFamily = cached,
+                    fontDownloadState = VazirmatnDownloadState.DOWNLOADED,
+                )
+            }
+            return
+        }
+
+        // Attempt immediate download if already online, and listen for first internet connection if offline
+        attemptVazirmatnFontDownload(userTriggered = false)
+        unregisterNetworkObserver = VazirmatnFontManager.observeFirstInternetConnection(appContext) {
+            attemptVazirmatnFontDownload(userTriggered = false)
+        }
+    }
+
+    fun retryVazirmatnFontDownload() {
+        attemptVazirmatnFontDownload(userTriggered = true)
+    }
+
+    private fun attemptVazirmatnFontDownload(userTriggered: Boolean) {
+        if (_uiState.value.fontDownloadState == VazirmatnDownloadState.DOWNLOADED) return
+        viewModelScope.launch {
+            if (!VazirmatnFontManager.isInternetAvailable(appContext)) {
+                if (userTriggered) {
+                    showStatusMessage("اینترنت متصل نیست؛ در اولین اتصال به اینترنت فونت Vazirmatn دانلود می‌شود.")
+                }
+                return@launch
+            }
+            _uiState.update { it.copy(fontDownloadState = VazirmatnDownloadState.DOWNLOADING) }
+            val downloaded = VazirmatnFontManager.downloadIfNeeded(appContext)
+            if (downloaded != null) {
+                unregisterNetworkObserver?.invoke()
+                unregisterNetworkObserver = null
+                _uiState.update {
+                    it.copy(
+                        activeFontFamily = downloaded,
+                        fontDownloadState = VazirmatnDownloadState.DOWNLOADED,
+                        statusMessage = if (userTriggered) "فونت کامل Vazirmatn با موفقیت دانلود و اعمال شد." else it.statusMessage,
+                    )
+                }
+            } else {
+                _uiState.update {
+                    it.copy(
+                        fontDownloadState = VazirmatnDownloadState.BUNDLED_OFFLINE,
+                        statusMessage = if (userTriggered) "دانلود فونت ناموفق بود؛ فونت آفلاین Vazirmatn فعال است." else it.statusMessage,
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onCleared() {
+        unregisterNetworkObserver?.invoke()
+        unregisterNetworkObserver = null
+        super.onCleared()
+    }
+
+    fun markNotificationPermissionRequested() {
+        _uiState.update { it.copy(hasRequestedNotificationPermission = true) }
+        viewModelScope.launch { repository.markNotificationPermissionRequested() }
     }
 
     fun showStatusMessage(message: String) {
@@ -435,20 +512,44 @@ class ChellehViewModel(
     // --- Backup / Restore & Report Export ---
     fun buildBackupText(): String = repository.exportBackupV7(_uiState.value.appState, _uiState.value.pin)
 
+    fun buildBackupJson(): String {
+        val current = _uiState.value
+        return repository.exportBackupJson(
+            state = current.appState,
+            pin = current.pin,
+            dailyReminder = current.dailyReminder,
+            isDarkMode = current.isDarkMode,
+            fontScale = current.fontScale,
+            exportedAtIso = JalaliCalendar.todayIso(),
+        )
+    }
+
     fun restoreFromBackup(rawText: String): Boolean {
         val parsed = repository.importBackup(rawText) ?: return false
-        val (restoredState, restoredPin) = parsed
+        val current = _uiState.value
+        val nextReminder = parsed.dailyReminder ?: current.dailyReminder
+        val nextDark = parsed.isDarkMode ?: current.isDarkMode
+        val nextFontScale = parsed.fontScale ?: current.fontScale
+
         _uiState.update {
             it.copy(
-                appState = restoredState,
-                pin = restoredPin,
+                appState = parsed.appState,
+                pin = parsed.pin,
+                dailyReminder = nextReminder,
+                isDarkMode = nextDark,
+                fontScale = nextFontScale,
                 selectedTab = MainTab.TRACKER,
                 statusMessage = "اطلاعات با موفقیت بازیابی شد.",
             )
         }
         viewModelScope.launch {
-            repository.saveAppState(restoredState)
-            repository.setPin(restoredPin)
+            repository.saveAppState(parsed.appState)
+            repository.setPin(parsed.pin)
+            if (parsed.dailyReminder != null) repository.saveDailyReminder(parsed.dailyReminder)
+            if (parsed.isDarkMode != null) repository.setDarkMode(parsed.isDarkMode)
+            if (parsed.fontScale != null) repository.setFontScale(parsed.fontScale)
+            val refreshed = repository.settingsFlow.first()
+            ChellehNotificationScheduler.rescheduleAll(appContext, refreshed)
         }
         return true
     }

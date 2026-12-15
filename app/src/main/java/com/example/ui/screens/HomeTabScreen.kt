@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,8 +25,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
@@ -33,7 +36,9 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -62,10 +67,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,6 +87,8 @@ import com.example.ui.theme.CrimsonEmergency
 import com.example.ui.theme.GoldWarm
 import com.example.ui.theme.TealDark
 import com.example.ui.theme.TealPrimary
+import com.example.ui.theme.VazirmatnDownloadState
+import com.example.util.JalaliCalendar
 
 @Composable
 fun HomeTabScreen(
@@ -87,6 +96,7 @@ fun HomeTabScreen(
     viewModel: ChellehViewModel,
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     var tafsirExpanded by rememberSaveable { mutableStateOf(false) }
     var guideExpanded by rememberSaveable { mutableStateOf(false) }
     var showPinSetupDialog by remember { mutableStateOf(false) }
@@ -113,6 +123,38 @@ fun HomeTabScreen(
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             action()
+        }
+    }
+
+    val exportJsonFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        try {
+            val json = viewModel.buildBackupJson()
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(json.toByteArray(Charsets.UTF_8))
+                out.flush()
+            }
+            viewModel.showStatusMessage("فایل پشتیبان JSON با موفقیت ذخیره شد.")
+        } catch (_: Exception) {
+            viewModel.showStatusMessage("خطا در ذخیره فایل JSON.")
+        }
+    }
+
+    val importJsonFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        try {
+            val raw = context.contentResolver.openInputStream(uri)?.use { input ->
+                input.bufferedReader(Charsets.UTF_8).readText()
+            }.orEmpty()
+            if (!viewModel.restoreFromBackup(raw)) {
+                viewModel.showStatusMessage("فایل انتخاب‌شده معتبر نیست.")
+            }
+        } catch (_: Exception) {
+            viewModel.showStatusMessage("خطا در خواندن فایل پشتیبان.")
         }
     }
 
@@ -422,6 +464,45 @@ fun HomeTabScreen(
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 14.dp))
 
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("فونت برنامه (Vazirmatn):", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = when (state.fontDownloadState) {
+                                    VazirmatnDownloadState.DOWNLOADED -> "نسخه کامل دانلود و فعال شد"
+                                    VazirmatnDownloadState.DOWNLOADING -> "در حال دانلود خودکار فونت…"
+                                    VazirmatnDownloadState.BUNDLED_OFFLINE -> "فعال (دانلود خودکار در اولین اتصال اینترنت)"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (state.fontDownloadState != VazirmatnDownloadState.DOWNLOADED) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            OutlinedButton(
+                                onClick = viewModel::retryVazirmatnFontDownload,
+                                enabled = state.fontDownloadState != VazirmatnDownloadState.DOWNLOADING,
+                                shape = RoundedCornerShape(14.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                modifier = Modifier.testTag("download_font_button"),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.CloudDownload,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("دانلود", style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                    }
+
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 14.dp))
+
                     Text("امنیت و رمز عبور:", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(10.dp))
                     Row(
@@ -558,7 +639,7 @@ fun HomeTabScreen(
             }
         }
 
-        // 4. Text Backup Card
+        // 4. JSON & Text Backup Card
         item {
             val backupBlue = Color(0xFF2563EB)
             Card(
@@ -571,47 +652,135 @@ fun HomeTabScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Shield, contentDescription = null, tint = backupBlue, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("پشتیبان‌گیری متنی", style = MaterialTheme.typography.titleMedium, color = backupBlue)
+                        Text("پشتیبان‌گیری و بازیابی (JSON و متنی)", style = MaterialTheme.typography.titleMedium, color = backupBlue)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "برای حفظ امنیت داده‌ها در بلندمدت، دکمه کپی بکاپ را زده و متن دریافتی را در یادداشت‌های (Note) گوشی خود ذخیره کنید.",
+                        text = "می‌توانید از کل عادت‌ها، گزارش‌ها، کارها، یادآوری‌ها و تنظیمات خود فایل JSON ذخیره یا بازیابی کنید، یا از کد متنی استفاده کنید.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.height(14.dp))
+
+                    // Row 1: Export & Import JSON file (SAF - zero storage permissions)
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Button(
                             onClick = {
+                                val fileName = "chelleh_neshin_backup_${JalaliCalendar.todayIso()}.json"
+                                exportJsonFileLauncher.launch(fileName)
+                            },
+                            shape = RoundedCornerShape(18.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB), contentColor = Color.White),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("export_json_file_button"),
+                        ) {
+                            Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("خروجی JSON", style = MaterialTheme.typography.labelLarge)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                importJsonFileLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                            },
+                            shape = RoundedCornerShape(18.dp),
+                            border = BorderStroke(1.5.dp, Color(0xFF2563EB).copy(alpha = 0.55f)),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("import_json_file_button"),
+                        ) {
+                            Icon(Icons.Filled.UploadFile, contentDescription = null, tint = Color(0xFF2563EB), modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("ورودی JSON", style = MaterialTheme.typography.labelLarge, color = Color(0xFF2563EB))
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Row 2: Copy JSON & Share JSON
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                val json = viewModel.buildBackupJson()
+                                copyTextToClipboard(context, "chelleh_backup_json", json)
+                            },
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, backupBlue.copy(alpha = 0.35f)),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                                .testTag("copy_json_backup_button"),
+                        ) {
+                            Icon(Icons.Filled.ContentCopy, contentDescription = null, tint = backupBlue, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("کپی JSON", style = MaterialTheme.typography.labelMedium, color = backupBlue)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                val json = viewModel.buildBackupJson()
+                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_SUBJECT, "پشتیبان چله‌نشین (${JalaliCalendar.todayIso()})")
+                                    putExtra(Intent.EXTRA_TEXT, json)
+                                }
+                                context.startActivity(Intent.createChooser(sendIntent, "اشتراک‌گذاری پشتیبان JSON"))
+                            },
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, backupBlue.copy(alpha = 0.35f)),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                                .testTag("share_json_backup_button"),
+                        ) {
+                            Icon(Icons.Filled.Share, contentDescription = null, tint = backupBlue, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("اشتراک JSON", style = MaterialTheme.typography.labelMedium, color = backupBlue)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Row 3: Legacy compact text copy & universal paste restore (JSON or Base64)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        OutlinedButton(
+                            onClick = {
                                 val text = viewModel.buildBackupText()
                                 copyTextToClipboard(context, "chelleh_backup", text)
                             },
-                            shape = RoundedCornerShape(18.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3B82F6), contentColor = Color.White),
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
                             modifier = Modifier
                                 .weight(1f)
-                                .height(48.dp)
+                                .height(46.dp)
                                 .testTag("copy_backup_button"),
                         ) {
-                            Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("کپی بکاپ", style = MaterialTheme.typography.labelLarge)
+                            Icon(Icons.Filled.ContentCopy, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("کپی کد متنی", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         OutlinedButton(
                             onClick = { showRestoreDialog = true },
-                            shape = RoundedCornerShape(18.dp),
-                            border = BorderStroke(1.5.dp, Color(0xFF3B82F6).copy(alpha = 0.5f)),
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
                             modifier = Modifier
                                 .weight(1f)
-                                .height(48.dp)
+                                .height(46.dp)
                                 .testTag("restore_backup_button"),
                         ) {
-                            Icon(Icons.Filled.ContentPaste, contentDescription = null, tint = Color(0xFF3B82F6), modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("بازیابی بکاپ", style = MaterialTheme.typography.labelLarge, color = Color(0xFF3B82F6))
+                            Icon(Icons.Filled.ContentPaste, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text("بازیابی متنی", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -620,15 +789,43 @@ fun HomeTabScreen(
 
         // 5. Credit Footer
         item {
-            Text(
-                text = "تهیه شده توسط تیم برنامه‌نویسی\nمجموعه امام هادی علیه‌السلام زنجان",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                textAlign = TextAlign.Center,
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 12.dp),
-            )
+            ) {
+                Text(
+                    text = "تهیه شده توسط تیم برنامه‌نویسی\nمجموعه امام هادی علیه‌السلام زنجان",
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontWeight = FontWeight.Bold,
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.92f),
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    TextButton(
+                        onClick = {
+                            try {
+                                uriHandler.openUri("https://instagram.com/imamhadizn")
+                            } catch (_: Exception) {
+                                viewModel.showStatusMessage("مرورگر برای باز کردن لینک یافت نشد.")
+                            }
+                        },
+                        modifier = Modifier.testTag("instagram_credit_link"),
+                    ) {
+                        Text(
+                            text = "@ImamHadiZn",
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                textDecoration = TextDecoration.Underline,
+                            ),
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
         }
     }
 
@@ -705,10 +902,10 @@ fun HomeTabScreen(
         var restoreErr by remember { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { showRestoreDialog = false },
-            title = { Text("بازیابی اطلاعات", style = MaterialTheme.typography.titleLarge) },
+            title = { Text("بازیابی اطلاعات (JSON یا متنی)", style = MaterialTheme.typography.titleLarge) },
             text = {
                 Column {
-                    Text("متن بکاپ را در کادر زیر قرار دهید:", style = MaterialTheme.typography.bodyMedium)
+                    Text("متن فایل JSON یا کد بکاپ را در کادر زیر قرار دهید:", style = MaterialTheme.typography.bodyMedium)
                     Spacer(modifier = Modifier.height(10.dp))
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         OutlinedTextField(

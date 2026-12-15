@@ -57,6 +57,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -70,10 +71,12 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.example.data.DatedProgram
 import com.example.data.FreeProgram
@@ -116,6 +119,24 @@ private data class ProgramInstance(
 
 @Composable
 fun ProgramsTabScreen(
+    state: ChellehUiState,
+    viewModel: ChellehViewModel,
+) {
+    val currentDensity = LocalDensity.current
+    val compactFontDensity = remember(currentDensity) {
+        Density(
+            density = currentDensity.density,
+            fontScale = (currentDensity.fontScale * 0.90f).coerceAtLeast(0.70f),
+        )
+    }
+
+    CompositionLocalProvider(LocalDensity provides compactFontDensity) {
+        ProgramsTabScreenContent(state = state, viewModel = viewModel)
+    }
+}
+
+@Composable
+private fun ProgramsTabScreenContent(
     state: ChellehUiState,
     viewModel: ChellehViewModel,
 ) {

@@ -23,14 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -49,7 +45,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -63,7 +58,6 @@ import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldWarm
 import com.example.ui.theme.TealDark
 import com.example.ui.theme.TealPrimary
-import com.example.ui.theme.VazirmatnFontFamily
 
 @Composable
 fun WelcomeOverlayScreen(
@@ -109,8 +103,7 @@ fun WelcomeOverlayScreen(
         ) {
             Text(
                 text = "السلام علیک\nیا اباصالح المهدی",
-                style = TextStyle(
-                    fontFamily = VazirmatnFontFamily,
+                style = MaterialTheme.typography.displayMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 34.sp,
                     lineHeight = 52.sp,
@@ -129,14 +122,6 @@ fun WelcomeOverlayScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Box(modifier = Modifier.padding(horizontal = 24.dp, vertical = 28.dp)) {
-                    Icon(
-                        imageVector = Icons.Filled.FormatQuote,
-                        contentDescription = null,
-                        tint = TealPrimary.copy(alpha = 0.14f),
-                        modifier = Modifier
-                            .size(56.dp)
-                            .align(Alignment.TopEnd),
-                    )
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.fillMaxWidth(),
@@ -229,12 +214,6 @@ fun WelcomeOverlayScreen(
                 Text(
                     text = if (hasPin) "ورود با رمز عبور" else "بسم الله بگو و وارد برنامه شو",
                     style = MaterialTheme.typography.titleMedium,
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
                 )
             }
         }

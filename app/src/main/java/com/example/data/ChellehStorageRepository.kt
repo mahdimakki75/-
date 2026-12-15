@@ -23,6 +23,7 @@ private val Context.chellehDataStore: DataStore<Preferences> by preferencesDataS
 
 data class PersistedSettings(
     val hasCompletedTutorial: Boolean = false,
+    val hasRequestedNotificationPermission: Boolean = false,
     val isDarkMode: Boolean = false,
     val fontScale: FontScaleOption = FontScaleOption.MD,
     val pin: String? = null,
@@ -30,10 +31,19 @@ data class PersistedSettings(
     val appState: ChellehAppState = ChellehAppState(),
 )
 
+data class RestoredBackupData(
+    val appState: ChellehAppState,
+    val pin: String?,
+    val dailyReminder: DailyReminderConfig? = null,
+    val isDarkMode: Boolean? = null,
+    val fontScale: FontScaleOption? = null,
+)
+
 class ChellehStorageRepository(private val context: Context) {
 
     private object Keys {
         val HAS_COMPLETED_TUTORIAL = booleanPreferencesKey("has_completed_tutorial")
+        val HAS_REQUESTED_NOTIFICATION_PERMISSION = booleanPreferencesKey("has_requested_notification_permission")
         val IS_DARK_MODE = booleanPreferencesKey("is_dark_mode")
         val FONT_SCALE = stringPreferencesKey("font_scale")
         val PIN_CODE = stringPreferencesKey("pin_code")
@@ -88,6 +98,7 @@ class ChellehStorageRepository(private val context: Context) {
     val settingsFlow: Flow<PersistedSettings> = context.chellehDataStore.data.map { prefs ->
         PersistedSettings(
             hasCompletedTutorial = prefs[Keys.HAS_COMPLETED_TUTORIAL] ?: false,
+            hasRequestedNotificationPermission = prefs[Keys.HAS_REQUESTED_NOTIFICATION_PERMISSION] ?: false,
             isDarkMode = prefs[Keys.IS_DARK_MODE] ?: false,
             fontScale = FontScaleOption.fromKey(prefs[Keys.FONT_SCALE]),
             pin = prefs[Keys.PIN_CODE]?.takeIf { it.length == 4 },
@@ -110,6 +121,10 @@ class ChellehStorageRepository(private val context: Context) {
 
     suspend fun markTutorialCompleted() {
         context.chellehDataStore.edit { it[Keys.HAS_COMPLETED_TUTORIAL] = true }
+    }
+
+    suspend fun markNotificationPermissionRequested() {
+        context.chellehDataStore.edit { it[Keys.HAS_REQUESTED_NOTIFICATION_PERMISSION] = true }
     }
 
     suspend fun setDarkMode(enabled: Boolean) {
@@ -250,16 +265,53 @@ class ChellehStorageRepository(private val context: Context) {
         return Base64.encodeToString(utf8Bytes, Base64.NO_WRAP)
     }
 
-    fun importBackup(rawInput: String): Pair<ChellehAppState, String?>? {
-        val trimmed = rawInput.trim()
-        if (trimmed.isEmpty()) return null
-        val decodedStr = try {
-            val bytes = Base64.decode(trimmed, Base64.DEFAULT)
-            val s = String(bytes, Charsets.UTF_8)
-            if (s.trimStart().startsWith("[") || s.trimStart().startsWith("{")) s
-            else URLDecoder.decode(s, "UTF-8")
-        } catch (_: Exception) {
-            return null
+    // --- Full Human-Readable JSON Backup (v8) ---
+    fun exportBackupJson(
+        state: ChellehAppState,
+        pin: String?,
+        dailyReminder: DailyReminderConfig,
+        isDarkMode: Boolean,
+        fontScale: FontScaleOption,
+        exportedAtIso: String,
+    ): String {
+        val settingsObj = JSONObject().apply {
+            put("isDarkMode", isDarkMode)
+            put("fontScale", fontScale.key)
+            put(
+                "dailyReminder",
+                JSONObject().apply {
+                    put("enabled", dailyReminder.enabled)
+                    put("hour", dailyReminder.hour.coerceIn(0, 23))
+                    put("minute", dailyReminder.minute.coerceIn(0, 59))
+                }
+            )
+        }
+        val root = JSONObject().apply {
+            put("app", "chelleh_neshin")
+            put("formatVersion", 8)
+            put("exportedAt", exportedAtIso)
+            put("pin", pin ?: "")
+            put("settings", settingsObj)
+            put("state", encodeAppStateObject(state))
+        }
+        return root.toString(2)
+    }
+
+    fun importBackup(rawInput: String): RestoredBackupData? {
+        val trimmed = rawInput.trim().removePrefix("\uFEFF")
+        if (trimmed.isEmpty() || trimmed.length > 5_000_000) return null
+
+        val decodedStr = if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            trimmed
+        } else {
+            try {
+                val bytes = Base64.decode(trimmed, Base64.DEFAULT)
+                val s = String(bytes, Charsets.UTF_8).trim().removePrefix("\uFEFF")
+                if (s.startsWith("[") || s.startsWith("{")) s
+                else URLDecoder.decode(s, "UTF-8")
+            } catch (_: Exception) {
+                return null
+            }
         }
 
         return try {
@@ -357,24 +409,50 @@ class ChellehStorageRepository(private val context: Context) {
                     }
                 }
 
-                ChellehAppState(
-                    tasks = tasks,
-                    logs = logs,
-                    datedPrograms = dated,
-                    freePrograms = free,
-                ) to pin
+                RestoredBackupData(
+                    appState = ChellehAppState(
+                        tasks = tasks,
+                        logs = logs,
+                        datedPrograms = dated,
+                        freePrograms = free,
+                    ),
+                    pin = pin,
+                )
             } else {
                 val obj = JSONObject(decodedStr)
-                val stObj = obj.optJSONObject("state") ?: obj.optJSONObject("appState") ?: return null
-                val pin = obj.optString("pin").takeIf { it.length == 4 }
-                decodeAppState(stObj.toString()) to pin
+                val stObj = obj.optJSONObject("state")
+                    ?: obj.optJSONObject("appState")
+                    ?: obj.takeIf { it.has("tasks") || it.has("logs") || it.has("programs") }
+                    ?: return null
+                val pin = obj.optString("pin").takeIf { it.length == 4 && it.all(Char::isDigit) }
+                val settingsObj = obj.optJSONObject("settings")
+                val isDarkMode = settingsObj?.takeIf { it.has("isDarkMode") }?.optBoolean("isDarkMode")
+                val fontScale = settingsObj?.takeIf { it.has("fontScale") }
+                    ?.let { FontScaleOption.fromKey(it.optString("fontScale")) }
+                val reminderObj = settingsObj?.optJSONObject("dailyReminder")
+                val dailyReminder = reminderObj?.let {
+                    DailyReminderConfig(
+                        enabled = it.optBoolean("enabled", false),
+                        hour = it.optInt("hour", 21).coerceIn(0, 23),
+                        minute = it.optInt("minute", 0).coerceIn(0, 59),
+                    )
+                }
+                RestoredBackupData(
+                    appState = decodeAppState(stObj.toString()),
+                    pin = pin,
+                    dailyReminder = dailyReminder,
+                    isDarkMode = isDarkMode,
+                    fontScale = fontScale,
+                )
             }
         } catch (_: Exception) {
             null
         }
     }
 
-    private fun encodeAppState(state: ChellehAppState): String {
+    private fun encodeAppState(state: ChellehAppState): String = encodeAppStateObject(state).toString()
+
+    private fun encodeAppStateObject(state: ChellehAppState): JSONObject {
         val root = JSONObject()
 
         val tasksArr = JSONArray()
@@ -467,7 +545,7 @@ class ChellehStorageRepository(private val context: Context) {
         progsObj.put("doneOrders", dnOrdersObj)
 
         root.put("programs", progsObj)
-        return root.toString()
+        return root
     }
 
     private fun decodeAppState(raw: String?): ChellehAppState {
